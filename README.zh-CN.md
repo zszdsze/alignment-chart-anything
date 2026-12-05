@@ -209,6 +209,7 @@ alignment themes
 - **[iceberg-anything](https://github.com/zszdsze/iceberg-anything)**：万物皆可冰山图。人人都知道的在水面上，越冷门越往深处沉。
 - **[metro-anything](https://github.com/zszdsze/metro-anything)**：万物皆可地铁图。学习路线、代码库、路线图、历史和故事都画成地铁线路图。
 - **[periodic-anything](https://github.com/zszdsze/periodic-anything)**：万物皆可元素周期表。把任何领域的基本组成画成一张周期表海报。
+- **[tech-radar-anything](https://github.com/zszdsze/tech-radar-anything)**：万物皆可技术雷达。采纳、试验、评估、暂缓，每个圆点都有理由和出处，读者可以拖圆点表达不同意见。
 
 ## 参与贡献
 
