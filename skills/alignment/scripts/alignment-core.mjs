@@ -128,8 +128,10 @@ function factory() {
   function glueMap(para) {
     const glue = new Uint8Array(para.length + 1); // glue[i] = 1: no break before index i
     if (!HAN.test(para)) return glue;
+    const starts = new Set([0, para.length]); // where the segmenter's words begin
     if (segmenter) {
       const segs = [...segmenter.segment(para)];
+      for (const sg of segs) starts.add(sg.index);
       let run = [];
       const flush = () => { // single characters in a row: pairs, with a run of three kept whole
         for (let i = 0; i + 1 < run.length; i += 2) { glue[run[i + 1]] = 1; if (run.length - i === 3) { glue[run[i + 2]] = 1; break; } }
@@ -137,21 +139,30 @@ function factory() {
       };
       for (const sg of segs) {
         const han = HAN.test(sg.segment);
-        if (han && [...sg.segment].length === 1) { run.push(sg.index); continue; }
+        if (han && [...sg.segment].length === 1) {
+          // 儿 ends its word (女儿, 红孩儿, 一会儿): it joins the character before it, which pairs as one
+          if (sg.segment === '儿' && run.length) { glue[sg.index] = 1; continue; }
+          run.push(sg.index); continue;
+        }
         flush();
         if (han) for (let i = sg.index + 1; i < sg.index + sg.segment.length; i++) glue[i] = 1;
       }
       flush();
     }
-    // 儿 ends its word (女儿, 红孩儿, 一会儿): never start a line with it
     for (let i = para.indexOf('儿'); i > 0; i = para.indexOf('儿', i + 1)) if (HAN.test(para[i - 1])) glue[i] = 1;
     const spans = [];
-    for (const w of keepWords) { let i = para.indexOf(w); while (i >= 0) { spans.push([i, i + w.length]); i = para.indexOf(w, i + 1); } }
-    for (const re of ATOMS) for (const m of para.matchAll(re)) spans.push([m.index, m.index + m[0].length]);
-    for (const [a, b] of spans) {
+    for (const w of keepWords) { let i = para.indexOf(w); while (i >= 0) { spans.push([i, i + w.length, true, true]); i = para.indexOf(w, i + 1); } }
+    // a run of numerals opens a break only where the words around it begin or end too:
+    // 十五万|大军, but never 唯|一一|次 out of 唯一一次
+    const NUM = ATOMS[ATOMS.length - 1];
+    for (const re of ATOMS) for (const m of para.matchAll(re)) {
+      const a = m.index, b = a + m[0].length;
+      spans.push([a, b, re !== NUM || starts.has(a), re !== NUM || starts.has(b)]);
+    }
+    for (const [a, b, openA, openB] of spans) {
       // a name inside a longer word breaks that word around it; inside, nothing breaks
-      glue[a] = HAN.test(para[a - 1] || '') && HAN.test(para[a]) && !spans.some(([x, y]) => x < a && y > a) ? 0 : glue[a];
-      if (b < para.length && HAN.test(para[b]) && HAN.test(para[b - 1]) && !spans.some(([x, y]) => x < b && y > b)) glue[b] = 0;
+      if (openA && HAN.test(para[a - 1] || '') && HAN.test(para[a]) && !spans.some(([x, y]) => x < a && y > a)) glue[a] = 0;
+      if (openB && b < para.length && HAN.test(para[b]) && HAN.test(para[b - 1]) && !spans.some(([x, y]) => x < b && y > b)) glue[b] = 0;
       for (let i = a + 1; i < b; i++) glue[i] = 1;
     }
     return glue;

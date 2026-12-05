@@ -188,6 +188,9 @@ test('Chinese: breaks between words, axis titles, sources in the cells', () => {
   const hai = compile('比例：3:4\n\n## 中立善良\n- 观音菩萨 | 一路救场，救完顺手收编：黑熊精带回去当守山大神，红孩儿收作善财童子。');
   const haiReason = hai.scene.placed.find((p) => p.body.entries.length).body.entries[0].reason;
   assert.ok(!haiReason.some((l) => l.startsWith('儿')), haiReason.join('/'));
+  const once = compile('比例：3:4\n\n## 绝对中立\n- 白龙马 | 一路驮人不吭声。唯一一次出手是变成宫娥舞剑刺妖，没打过，腿上挨了一下，躲进御水河。');
+  const onceReason = once.scene.placed.find((p) => p.body.entries.length).body.entries[0].reason;
+  assert.ok(onceReason.some((l) => l.includes('唯一一次')), onceReason.join('/'));
   for (const word of ['马谡', '董卓', '赤兔马', '丁原', '十五万', '（第九十六回）', '讨贼耶', '长坂桥', '曹军']) {
     assert.ok(text.replace(/\n/g, '').includes(word), `missing: ${word}`);
     assert.ok(lines.some((l) => l.includes(word)), `broken: ${word}`);
