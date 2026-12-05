@@ -150,9 +150,9 @@ footnote: As of December 2026
 ```
 
 - `## Lawful Good`, `## good lawful`, `## 守序善良`: column and row in either order, any case. The middle cell is `True Neutral` (or `Neutral`, `绝对中立`). Headings can come in any order; a cell left out is drawn with a "?".
-- `- Name | reason | source`. The name is drawn large; the reason under it; the source appears on the HTML page (linked) and with `--explain`. An emoji at the start of the name becomes the picture. Two or three picks can share a cell.
-- `columns:` and `rows:` give the chart axes of its own, 2 to 5 labels each (`columns: Ingredient purist | Ingredient neutral | Ingredient rebel`); headings then name a label from each. In Chinese, `横轴：` and `纵轴：`.
-- `theme:` (`classic`, `dark`, `paper`), `footnote:`, `explain: on`, `reasons: off`, `aspect: 3:4` (a tall image for social feeds), `width: 1600`, `lang: zh`, `credit: off`.
+- `- Name | reason | source`. The name is drawn large; the reason under it; the source appears on the HTML page (linked), with `--explain`, and in the cell itself with `sources: on`. An emoji at the start of the name becomes the picture. Two or three picks can share a cell.
+- `columns:` and `rows:` give the chart axes of its own, 2 to 5 labels each (`columns: Ingredient purist | Ingredient neutral | Ingredient rebel`); headings then name a label from each. A title before the labels names the axis: `columns: Loyalty: Die-hard | Wavering | Turncoat`. In Chinese, `横轴：` and `纵轴：`.
+- `theme:` (`classic`, `dark`, `paper`), `footnote:`, `explain: on`, `reasons: off`, `sources: on`, `aspect: 3:4` (a tall image for social feeds), `width: 1600`, `lang: zh`, `credit: off`.
 - Chinese works as typed: `｜` and `：` are understood, and the bands read 守序善良 to 混乱邪恶.
 
 Full reference: [skills/alignment/references/syntax.md](skills/alignment/references/syntax.md). Recipes for different kinds of charts: [recipes.md](skills/alignment/references/recipes.md).
@@ -160,14 +160,14 @@ Full reference: [skills/alignment/references/syntax.md](skills/alignment/referen
 ## CLI
 
 ```text
-alignment render <file.align> [-o out.svg|out.html|out.png|folder/] [--theme NAME] [--png] [--explain] [--no-reasons] [--aspect 3:4] [--scale N] [--open]
-alignment check  <file.align> [--json] [--strict]
+alignment render <file.align> [-o out.svg|out.html|out.png|folder/] [--theme NAME] [--png] [--explain] [--sources] [--no-reasons] [--aspect 3:4] [--scale N] [--open]
+alignment check  <file.align> [--json] [--strict] [--lines]
 alignment png    <file.align> [-o out.png] [--scale N] [--theme NAME] [--explain] [--aspect 3:4]
 alignment new    <basic|custom|matrix> [--lang zh] [-o file.align]
 alignment themes
 ```
 
-`alignment check` is the agent's feedback loop. It reports headings that name no cell, cells named twice, empty cells, picks without reasons and a missing criterion, each with the fix:
+`alignment check` is the agent's feedback loop. It reports headings that name no cell, cells named twice, empty cells, picks without reasons, misspelt cell names and a missing criterion, each with the fix. `--lines` also prints how every name and reason was broken into lines, for agents that cannot look at the picture:
 
 ```text
 warn  git.align:6 Two headings name the same cell ("Lawful Good" on line 3 and "Lawful Good" on line 6), so the second fills the next free cell, Neutral Good. Give each cell one heading. [duplicate-cell]
@@ -181,7 +181,7 @@ ok · 0 error(s), 1 warning(s), 3 note(s) · 3×3 grid, 4 of 9 cells filled, 4 i
 
 1. **Parse.** The `.align` file becomes a grid. Each heading is matched to a cell by its column and row words, in English or Chinese, in either order; anything unmatched fills the next free cell, and `check` says so.
 2. **Colour.** The bands run from blue (lawful) through purple to red (chaotic), and from light (good) to dark (evil), whatever the number of columns and rows. Band text is white where white reads, dark where it does not.
-3. **Fit the names.** Every name in the chart is set at one size, the largest at which the longest fits its cell on two lines, broken at the most even point (at a space or a hyphen, or between Chinese characters, never before a closing mark). Reasons wrap into even lines under it.
+3. **Fit the names.** Every name in the chart is set at one size, the largest at which the longest fits its cell on two lines, broken at the most even point (at a space or a hyphen, or between Chinese words, never before a closing mark). Reasons wrap into even lines under it; Chinese is broken between words, and the chart's own names, short quotations and chapter numbers stay whole.
 4. **Fill the shape.** For `--aspect 3:4` and the like, the text scale is searched so the chart fills the shape with the biggest text that still fits.
 5. **Explain.** The HTML page shows a cell's reason and source when you click it, and lists them all under the picture. `--explain` numbers the cells and prints every reason and source under the chart.
 6. **Swap.** The page holds a copy of the renderer. Dropping one cell on another rewrites the `.align` text with the two picks exchanged (comments, settings and headings stay where they were) and redraws the chart; the arrangement also goes into the page's address as `#s=…`, so a link restores it.

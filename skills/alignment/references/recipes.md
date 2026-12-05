@@ -23,6 +23,13 @@ The classic axes need a meaning for each topic. Say it in the subtitle.
 - Date the chart ("as of December 2026") and link the docs page for every feature: readers will check.
 - Behaviours make better cells than brands: `Sycophancy`, `Over-refusal` and `Reward hacking` start a conversation; ranking companies starts a fight.
 
+## Commands, code and CLI tools
+
+- Name a command the way people type it, with the flags that make it what it is (`git push --force`, `rm -rf`, `kubectl delete`), not the whole invocation.
+- A pipe inside a name or reason must not split the item: put the command in backticks (`` `ps aux | grep node` ``) or write `\|`. The backticks are not drawn.
+- Link the official manual page for every command, and quote it when the manual itself warns ("It can cause the remote repository to lose commits").
+- Good axes for tools: lawful = does only what you asked, chaotic = rewrites or deletes something; good = your work survives, evil = somebody's doesn't.
+
 ## Characters (books, films, games)
 
 - The classic Chinese 阵营九宫格 uses `守序 / 中立 / 混乱` × `善良 / 中立 / 邪恶`. Write the headings as `## 守序善良` etc.
@@ -42,7 +49,7 @@ The classic axes need a meaning for each topic. Say it in the subtitle.
 ## For social media
 
 - `--aspect 3:4` (小红书, Instagram portrait), `--aspect 1:1` or `4:5` (Instagram), `--aspect 9:16` (stories). The extra height goes to bigger names and reasons.
-- `--explain` as a second image, for the sources.
+- `--explain` as a second image, for the sources. `--explain --no-reasons` makes a compact grid of names with the reasons and sources listed underneath, for charts whose reasons are long.
 - The HTML page is the place for arguments: share its link, let people swap cells and send their chart back.
 
 ## Reading a chart back

@@ -156,6 +156,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--m
       <div class="toolbar">
         <select id="example" aria-label="Example"></select>
         <label><input type="checkbox" id="explain"> <span data-i18n="tb.explain">reasons and sources under the chart</span></label>
+        <label><input type="checkbox" id="sources"> <span data-i18n="tb.sources">sources in the cells</span></label>
         <select id="theme" aria-label="Theme">
           <option value="" data-i18n="tb.theme">theme: from file</option>
           <option value="classic">classic</option>
@@ -266,7 +267,7 @@ const I18N = {
     'hero.title': '万物皆可阵营九宫格。',
     'hero.lede': '免费的阵营九宫格（Alignment Chart）生成器，也是给 Claude Code、Codex、Cursor、Gemini CLI 等 AI 助手用的 Agent Skill。AI 调研任何主题，从守序善良到混乱邪恶，每一格放进最贴切的那一个，写上理由和出处，再画成阵营图。生成的每个网页都能把一格拖到另一格上互换，换好后复制链接发给别人。',
     'hero.install': '安装 Skill', 'hero.try': '在浏览器里做一张', 'hero.source': 'GitHub 源码',
-    'tb.explain': '在下方列出理由和出处', 'tb.theme': '主题：跟随文件', 'tb.natural': '比例：自然',
+    'tb.explain': '在下方列出理由和出处', 'tb.sources': '格子里显示出处', 'tb.theme': '主题：跟随文件', 'tb.natural': '比例：自然',
     'tb.share': '复制分享链接', 'tb.open': '打开为网页',
     'tb.why': '点格子看理由，拖到另一格上两格互换。',
     'tb.hint': '在左边改文字，右边的阵营图实时重画。每格是一个 ## 标题，写阵营名（## 守序善良、## Lawful Good），下面一行“- 名字 | 理由 | 出处”。在右边拖动格子，左边的文字会跟着移动。用“横轴：”和“纵轴：”可以自定义坐标轴。',
@@ -358,7 +359,7 @@ function loadTemplate(kind) {
   render();
 }
 
-const opts = () => ({ theme: $('theme').value || undefined, explain: $('explain').checked ? 'on' : undefined, aspect: $('aspect').value || undefined });
+const opts = () => ({ theme: $('theme').value || undefined, explain: $('explain').checked ? 'on' : undefined, sources: $('sources').checked ? 'on' : undefined, aspect: $('aspect').value || undefined });
 function render() {
   try {
     const res = compile(src.value, opts());
@@ -403,6 +404,7 @@ src.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(re
 src.addEventListener('keydown', (e) => { if (e.key === 'Tab') { e.preventDefault(); const p = src.selectionStart; src.setRangeText('  ', p, src.selectionEnd, 'end'); } });
 $('theme').onchange = render;
 $('explain').onchange = render;
+$('sources').onchange = render;
 $('aspect').onchange = render;
 $('example').onchange = (e) => { const v = e.target.value; if (v.startsWith('ex:')) loadExample(v.slice(3)); else loadTemplate(v.slice(4)); };
 $('lang').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('alignment-lang', lang); } catch { /* ignore */ } applyLang(); if (last) render(); };

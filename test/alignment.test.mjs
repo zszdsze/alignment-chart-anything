@@ -143,3 +143,63 @@ test('html: the page carries the source and a working copy of the renderer, with
   assert.ok(html.includes('attachDrag') && html.includes('#s='));
   assert.ok(html.includes('<title>A &lt;/script&gt; title</title>'));
 });
+
+test('agent test fixes: marks, pipes, forced breaks, duplicates, misspellings, row alignment', () => {
+  // markdown marks are dropped after the emoji is split off, in names and in reasons
+  const marks = parse('## Lawful Good\n- 🧘 `git status` | Shows **what** changed with `git diff --stat`.\n## Chaotic Evil\n- 💥 **git push -f** | Rewrites.');
+  assert.equal(marks.cells[0].items[0].label, '🧘 git status');
+  assert.equal(marks.cells[0].items[0].note, 'Shows what changed with git diff --stat.');
+  assert.equal(marks.cells[8].items[0].label, '💥 git push -f');
+  // a pipe in a command that splits the item is flagged
+  const pipe = compile(`# T\n> s\n\n${nine(EN).replace('- Item 1 | Reason 1.', '- git log --oneline | grep fix | Finds the commit that fixed it.')}`);
+  assert.ok(codes(pipe, 'warn').includes('separator'));
+  assert.deepEqual(codes(compile(`# T\n> s\n\n${nine(EN).replace('- Item 1 | Reason 1.', '- `git log | grep fix` | Finds the commit that fixed it. | https://git-scm.com/docs/git-log')}`), 'warn'), []);
+  // "\n" breaks a reason in the picture, and reads as a space everywhere else
+  const br = compile(`# T\n> s\n\n${nine(EN).replace('Reason 1.', 'First half,\\nsecond half.')}`);
+  const e = br.scene.placed[0].body.entries[0];
+  assert.deepEqual(e.reason, ['First half,', 'second half.']);
+  assert.equal(br.scene.doc.cells[0].items[0].note, 'First half, second half.');
+  // a duplicate heading in a full grid is a duplicate, not "too many cells"
+  const full = compile(`# T\n> s\n\n${nine(EN)}\n\n## Chaotic Evil\n- Extra | r.`);
+  assert.ok(codes(full, 'warn').includes('duplicate-cell'));
+  assert.ok(!codes(full, 'warn').includes('too-many-cells'));
+  // a misspelt cell name gets a suggestion
+  const typo = compile(`# T\n> s\n\n${nine(EN).replace('## Lawful Neutral', '## Lawfull Neutral')}`);
+  assert.match(typo.diagnostics.find((d) => d.code === 'cell').message, /did you mean "Lawful Neutral"/);
+  // a very long reason, and pictures on some cells only, get notes
+  const long = compile(`# T\n> s\n\n${nine(EN).replace('Reason 1.', 'word '.repeat(34).trim() + '.').replace('- Item 2', '- 🐒 Item 2')}`);
+  assert.ok(codes(long, 'info').includes('long-reason'));
+  assert.ok(codes(long, 'info').includes('emoji'));
+  // names start at the same height across a row, whatever the pictures and reasons
+  const row = compile(`# T\n> s\n\n${nine(EN).replace('- Item 1 |', '- 🐒 Item 1 |').replace('Reason 2.', 'A much longer reason that wraps onto two or three lines in its cell, at least.')}`);
+  const nameTop = (p) => { const q = row.scene.placed[p]; return q.oy + q.body.above; };
+  assert.ok(Math.abs(nameTop(0) - nameTop(1)) < 0.01 && Math.abs(nameTop(1) - nameTop(2)) < 0.01);
+  // the page description joins subtitle lines with a separator
+  const two = compile('# T\n> Lawful: a\n> Good: b\n\n## Lawful Good\n- A | r.');
+  assert.match(renderHTML(two.scene, two.svg, ''), /content="Lawful: a · Good: b/);
+});
+
+test('Chinese: breaks between words, axis titles, sources in the cells', () => {
+  // the chart's names, quotations, chapters and numbers are never broken
+  const src = `# 三国\n> 只算原著\n比例：3:4\n\n## 守序善良\n- 诸葛亮 | “若须废法，何以讨贼耶？”挥泪斩了马谡，又自贬三等（第九十六回） | 第九十六回\n## 混乱中立\n- 吕布 | 两任义父都死在他手里：为赤兔马杀丁原，又一戟刺死董卓 | 第三、九回\n## 守序中立\n- 司马懿 | 认定“亮平生谨慎，不曾弄险”，十五万大军见空城掉头就走 | 第九十五回\n## 中立善良\n- 张飞 | 长坂桥喝退曹军，转头就拆了桥 | 第四十二回`;
+  const res = compile(src);
+  const text = res.scene.placed.flatMap((p) => p.body.entries.flatMap((e) => e.reason)).join('\n');
+  const lines = text.split('\n');
+  for (const word of ['马谡', '董卓', '赤兔马', '丁原', '十五万', '（第九十六回）', '讨贼耶', '长坂桥', '曹军']) {
+    assert.ok(text.replace(/\n/g, '').includes(word), `missing: ${word}`);
+    assert.ok(lines.some((l) => l.includes(word)), `broken: ${word}`);
+  }
+  // an axis title before the labels, and labels separated by a bare slash
+  const doc = parse('横轴：对刘备的忠诚：死忠派/摇摆派/反骨派\n纵轴：智力：智将 | 普通 | 莽夫\n\n## 死忠派 智将\n- 诸葛亮 | 理由。');
+  assert.deepEqual(doc.grid.columns, ['死忠派', '摇摆派', '反骨派']);
+  assert.equal(doc.grid.columnsTitle, '对刘备的忠诚');
+  assert.equal(doc.grid.rowsTitle, '智力');
+  const one = compile('横轴：死忠派 摇摆派\n\n## 甲\n- 名字 | 理由。');
+  assert.match(one.diagnostics.find((d) => d.code === 'axes').message, /"横轴：死忠派 \| 摇摆派"/);
+  // sources drawn under the reasons
+  const s1 = compile(`${src}\n出处：开`);
+  assert.deepEqual(s1.scene.placed[0].body.entries[0].src, ['——第九十六回']);
+  assert.match(s1.svg, /——第九十六回/);
+  assert.match(compile('## Lawful Good\n- A | r. | [Bai et al., 2022](https://arxiv.org/abs/2212.08073)\nsources: on').svg, /— Bai et al., 2022/);
+  assert.equal(compile(src).scene.placed[0].body.entries[0].src.length, 0);
+});

@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: zszdsze
   homepage: https://github.com/zszdsze/alignment-chart-anything
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Alignment: turn anything into an alignment chart
@@ -27,11 +27,14 @@ The CLI is `scripts/alignment.mjs` in the folder that contains this SKILL.md. It
 A="<this-skill-folder>/scripts/alignment.mjs"
 node "$A" new basic > topic.align          # starter: basic | custom | matrix   (add --lang zh)
 node "$A" check topic.align                # lint; fix every error and warn
+node "$A" check topic.align --lines        # also print how every name and reason is broken into lines
 node "$A" render topic.align --png         # writes topic.svg, topic.html and topic.png
 node "$A" render topic.align --png -o out/ # the same three files, in the folder out/
 node "$A" render topic.align --explain -o explained.png   # every reason and source printed under the chart
 node "$A" render topic.align --theme dark -o dark.png     # classic | dark | paper
 node "$A" render topic.align --aspect 3:4 -o post.png     # a tall image for social feeds, with bigger text
+node "$A" render topic.align --explain --no-reasons -o list.png  # a compact grid of names, with the reasons listed below
+node "$A" png topic.align --scale 3                       # only the PNG, at 3× pixel density (default 2)
 ```
 
 PNG export uses a local Chrome, Edge, Brave or Chromium in headless mode. If none is installed, deliver the SVG and HTML; the HTML page has a PNG button.
@@ -39,9 +42,9 @@ PNG export uses a local Chrome, Edge, Brave or Chromium in headless mode. If non
 ## Workflow
 
 1. **Decide what the axes mean for this topic.** "Lawful" and "chaotic", "good" and "evil" mean something different for Git commands, for AI models and for 西游记. Say it in the subtitle (`> Lawful: follows the docs · Chaotic: finds its own way`). If the topic has a natural pair of opposing stances (purist vs rebel about what counts as a sandwich, an agent, a game), use custom axes instead (see below).
-2. **Gather candidates and facts.** Research the topic: docs, papers, the source text. The placement is a joke or an opinion, but every fact in a reason must be true. Cite a source for anything a reader could dispute; for fiction, the chapter or episode. Date charts about things that change ("as of December 2026").
+2. **Gather candidates and facts.** Research the topic: docs, papers, the source text. The placement is a joke or an opinion, but every fact in a reason must be true. Cite a source for anything a reader could dispute; for fiction, the chapter or episode. To show the sources in the picture itself, set `sources: on` (`出处：开`): each source is drawn in grey under its reason, so a chapter belongs in the source column, not in the reason. Date charts about things that change ("as of December 2026").
 3. **Fill every cell with the best fit.** One item per cell. The chart works when each pick makes a reader nod or laugh: the obvious Lawful Good, a surprising but defensible Chaotic Good, and an Evil row that is funny rather than cruel. Prefer a well-known example to an obscure one. If two things fit a cell, pick one and mention the other in its reason. Leave a cell empty only when nothing fits; it is drawn with a "?".
-4. **Write names and reasons.** A name is what people call the thing, in one to three short words (`CLAUDE.md`, `Sycophancy`, `六耳猕猴`). A reason is one short sentence, about 8 to 20 words or 15 to 40 Chinese characters, that shows the alignment through a concrete fact ("Skips every permission check, and warns you in its own name"). Long reasons are cut in the picture (the page shows them whole). Add the source after a second `|`. An emoji at the start of a name becomes the cell's picture (`🧱 The base model`); use emoji on every cell or on none.
+4. **Write names and reasons.** A name is what people call the thing, in one to three short words (`CLAUDE.md`, `Sycophancy`, `六耳猕猴`). A reason is one short sentence, about 8 to 20 words or 15 to 40 Chinese characters, that shows the alignment through a concrete fact ("Skips every permission check, and warns you in its own name"). Long reasons are cut in the picture (the page shows them whole). Add the source after a second `|`. An emoji at the start of a name becomes the cell's picture (`🧱 The base model`); use emoji on every cell or on none. A command with a pipe in it goes in backticks or gets `\|` (`` `ls | wc -l` ``); backticks and `**bold**` marks are not drawn. `\n` in a name or reason forces a line break.
 5. **Check.** Run `check` and fix every `error` and `warn`; each message says how. Notes are advice.
 6. **Render and look.** Run `render topic.align --png` and look at the PNG if you can view images. Names should be large and reasons whole. A cut reason or a name in small letters means it is too long.
 7. **Deliver.** Give the paths to `topic.html` (click a cell for its reason and source; drag a cell onto another to swap them, then "Copy link" shares that chart; download PNG or SVG), `topic.svg` and `topic.png`, plus one or two sentences on the picks. Mention `--aspect 3:4` (for 小红书 or Instagram), `--explain` (reasons and sources printed under the chart) and the other themes.
@@ -72,15 +75,16 @@ This block is itself a valid chart: three cells filled, the other six drawn with
 - **Cells** are `##` headings that name an alignment, in either order and any case: `Lawful Good`, `good lawful`, `True Neutral` (also `Neutral`, `Neutral Neutral`), `守序善良`, `绝对中立`. The order of the headings in the file does not matter. A heading that names no cell fills the next free one, left to right and top to bottom. A colour in brackets overrides the band: red, orange, gold, yellow, lime, green, cyan, blue, indigo, pink, purple, grey, or a hex colour.
 - **Items** are list items: `- Name | reason | source`. The name and the reason are drawn in the cell; the source appears on the HTML page and with `--explain`. One item per cell is the norm; two or three share a cell with smaller text.
 - **Sources** are a URL, a titled link `[Bai et al., 2022](https://arxiv.org/abs/2212.08073)` or plain text (`第五十四回`).
-- **Custom axes:** `columns: Purist | Neutral | Rebel` and `rows: …` (2 to 5 each) replace the classic axes and are drawn as labels along the top and the left. Each heading names one column and one row: `## Ingredient purist, Structure rebel`. When every heading only names its column and row, the bands are plain colour strips, since the labels already say it.
-- **Settings:** `theme:` (classic, dark, paper), `footnote:`, `explain: on`, `reasons: off` (names only), `aspect: 3:4` (a shape for social posts, with bigger text), `width: 1600` (a sharper image), `credit: off`, `lang: zh|en`. Command-line options override the file.
+- **Custom axes:** `columns: Purist | Neutral | Rebel` and `rows: …` (2 to 5 each) replace the classic axes and are drawn as labels along the top and the left. Give an axis a title with a colon before its labels: `columns: How much it decides: Purist | Neutral | Rebel` (`横轴：对刘备的忠诚：死忠派 | 摇摆派 | 反骨派`). Each heading names one column and one row: `## Ingredient purist, Structure rebel`. When every heading only names its column and row, the bands are plain colour strips, since the labels already say it.
+- **Settings:** `theme:` (classic, dark, paper), `footnote:`, `explain: on`, `reasons: off` (names only), `sources: on` (sources under the reasons), `aspect: 3:4` (a shape for social posts, with bigger text), `width: 1600` (a sharper image), `credit: off`, `lang: zh|en`. Command-line options override the file.
 - **Chinese:** full-width `｜` and `：` work like `|` and `:`, and settings can be written in Chinese (`页脚：`, `比例：3:4`, `主题：深色`, `横轴：…`, `纵轴：…`).
 
 The full reference is in [references/syntax.md](references/syntax.md); recipes for different kinds of charts are in [references/recipes.md](references/recipes.md).
 
 ## How the layout works
 
-- The title and subtitle sit at the top, then the grid. Each cell has a coloured band with its alignment and a body with the emoji, the name and the reason, centred.
+- The title and subtitle sit at the top, then the grid. Each cell has a coloured band with its alignment and a body with the emoji, the name and the reason. In each row the names start at the same height, so the pictures and names line up across the row.
+- Every cell in a row is as tall as the longest reason in that row, so keep reasons about the same length.
 - Every name uses one text size: the largest at which each name fits in two lines, unless a single long name would shrink all the others (then that name breaks after a hyphen instead). Reasons are wrapped into even lines.
 - `aspect:` makes the chart that shape and spends the extra room on bigger text, so a 3:4 image reads on a phone.
 - The HTML page lists every reason and source under the picture. `--explain` prints them into the picture instead, numbered.

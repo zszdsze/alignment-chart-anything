@@ -150,9 +150,9 @@ npx github:zszdsze/alignment-chart-anything render chart.align --png
 ```
 
 - `## 守序善良`、`## Lawful Good`、`## good lawful`：列和行哪个在前都行，大小写随意，中英文在任何文件里都认。正中间那格叫 `绝对中立`（或 `真中立`、`中立`、`True Neutral`）。标题顺序随意；没写的格子会画成“?”。
-- `- 名字 | 理由 | 出处`。名字大字写在格子中间，理由在下面；出处在网页上（带链接）和 `--explain` 里显示。名字开头的 emoji 会变成图。一格里可以放两三个。
-- `横轴：` 和 `纵轴：`（或 `columns:`、`rows:`）可以自定义坐标轴，各 2 到 5 个标签（`横轴：食材保守派 | 食材中立派 | 食材激进派`），标题里各写一个标签就能定位到格子。
-- `主题：`（`经典`、`深色`、`纸张`）、`页脚：`、`解释：开`、`理由：关`、`比例：3:4`（小红书竖图）、`宽度：1600`、`语言：zh`、`署名：关`。
+- `- 名字 | 理由 | 出处`。名字大字写在格子中间，理由在下面；出处在网页上（带链接）和 `--explain` 里显示，写 `出处：开` 还会印在格子里理由下面。名字开头的 emoji 会变成图。一格里可以放两三个。
+- `横轴：` 和 `纵轴：`（或 `columns:`、`rows:`）可以自定义坐标轴，各 2 到 5 个标签（`横轴：食材保守派 | 食材中立派 | 食材激进派`），标题里各写一个标签就能定位到格子。标签前面可以加轴名：`横轴：对刘备的忠诚：死忠派 | 摇摆派 | 反骨派`。
+- `主题：`（`经典`、`深色`、`纸张`）、`页脚：`、`解释：开`、`理由：关`、`出处：开`、`比例：3:4`（小红书竖图）、`宽度：1600`、`语言：zh`、`署名：关`。
 - 中文直接写：`｜` 和 `：` 都认，标题栏写的是守序善良到混乱邪恶。
 
 完整说明：[skills/alignment/references/syntax.md](skills/alignment/references/syntax.md)。各类阵营图的做法：[recipes.md](skills/alignment/references/recipes.md)。
@@ -160,20 +160,20 @@ npx github:zszdsze/alignment-chart-anything render chart.align --png
 ## 命令行
 
 ```text
-alignment render <file.align> [-o out.svg|out.html|out.png|folder/] [--theme NAME] [--png] [--explain] [--no-reasons] [--aspect 3:4] [--scale N] [--open]
-alignment check  <file.align> [--json] [--strict]
+alignment render <file.align> [-o out.svg|out.html|out.png|folder/] [--theme NAME] [--png] [--explain] [--sources] [--no-reasons] [--aspect 3:4] [--scale N] [--open]
+alignment check  <file.align> [--json] [--strict] [--lines]
 alignment png    <file.align> [-o out.png] [--scale N] [--theme NAME] [--explain] [--aspect 3:4]
 alignment new    <basic|custom|matrix> [--lang zh] [-o file.align]
 alignment themes
 ```
 
-`alignment check` 是给 AI 自查用的：哪个标题没对上格子、哪一格写了两遍、哪些格子空着、哪一项没写理由、副标题有没有说清两个轴，都会指出来并告诉它怎么改。
+`alignment check` 是给 AI 自查用的：哪个标题没对上格子、哪一格写了两遍、哪些格子空着、哪一项没写理由、副标题有没有说清两个轴、格子名是不是写错了，都会指出来并告诉它怎么改。`--lines` 还会把每个名字和理由的折行打印出来，看不了图的 AI 也能检查。
 
 ## 原理
 
 1. **解析。** `.align` 文件变成一张网格。每个标题按其中的列名和行名对到格子上，中英文都认，顺序不限；对不上的放进下一个空格子，`check` 会提醒。
 2. **配色。** 标题栏从守序的蓝经过紫到混乱的红，从善良的浅到邪恶的深，不管几行几列都这样排。白字看得清就用白字，看不清就用深色字。
-3. **排名字。** 整张图的名字用同一个字号：最长的那个在自己格子里两行放得下的最大字号。折行挑最均匀的位置（空格、连字符或汉字之间，不会把收尾标点挤到行首）。理由在下面均匀折行。
+3. **排名字。** 整张图的名字用同一个字号：最长的那个在自己格子里两行放得下的最大字号。折行挑最均匀的位置（空格、连字符或词与词之间，不会把收尾标点挤到行首）。理由在下面均匀折行，中文按词断开，图里的人名、短引语和回目不会被拆到两行。
 4. **撑满比例。** 用 `--aspect 3:4` 这类比例时，会搜索文字缩放，让图正好撑满这个形状，字尽量大。
 5. **解释。** 网页上点格子会显示理由和出处，图下面也全部列出。`--explain` 会给格子编号，把每一条理由和出处印在图下面。
 6. **互换。** 网页里带着一份渲染器。把一格拖到另一格上，会改写 `.align` 文本、交换两格的人选（注释、设置和标题都不动），再重画；排法也写进网址的 `#s=…`，链接打开就是你的版本。

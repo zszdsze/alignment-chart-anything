@@ -99,20 +99,20 @@ footnote: Facts checked against code.claude.com/docs in December 2026 · not an 
 <path class="band" d="M40 750.6V719.5Q40 707.5 52 707.5H418.7Q430.7 707.5 430.7 719.5V750.6Z" fill="#1B4088"/>
 <text x="235.3" y="735.9" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">LAWFUL EVIL</text>
 <g class="body" data-p="6">
-<text x="235.3" y="827.5" font-size="46" text-anchor="middle">🏢</text>
-<text x="235.3" y="872.7" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Managed settings</text>
-<text x="235.3" y="905.4" font-size="16" text-anchor="middle" fill="#3A3F4A">Your organization's rules, and nothing</text>
-<text x="235.3" y="928.1" font-size="16" text-anchor="middle" fill="#3A3F4A">in your own settings can override them.</text>
+<text x="235.3" y="808.1" font-size="46" text-anchor="middle">🏢</text>
+<text x="235.3" y="853.3" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Managed settings</text>
+<text x="235.3" y="886" font-size="16" text-anchor="middle" fill="#3A3F4A">Your organization's rules, and nothing</text>
+<text x="235.3" y="908.8" font-size="16" text-anchor="middle" fill="#3A3F4A">in your own settings can override them.</text>
 </g></g>
 <g class="cell filled" data-p="7" data-x="444.7" data-y="707.5" data-w="390.7" data-h="265.5"><title>⚡ Fast mode: Up to 2.5x faster answers, at a higher price per token. Strictly business.</title>
 <rect class="bg" x="444.7" y="707.5" width="390.7" height="265.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
 <path class="band" d="M444.7 750.6V719.5Q444.7 707.5 456.7 707.5H823.3Q835.3 707.5 835.3 719.5V750.6Z" fill="#522D73"/>
 <text x="640" y="735.9" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">NEUTRAL EVIL</text>
 <g class="body" data-p="7">
-<text x="640" y="827.5" font-size="46" text-anchor="middle">⚡</text>
-<text x="640" y="872.7" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Fast mode</text>
-<text x="640" y="905.4" font-size="16" text-anchor="middle" fill="#3A3F4A">Up to 2.5x faster answers, at a higher</text>
-<text x="640" y="928.1" font-size="16" text-anchor="middle" fill="#3A3F4A">price per token. Strictly business.</text>
+<text x="640" y="808.1" font-size="46" text-anchor="middle">⚡</text>
+<text x="640" y="853.3" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Fast mode</text>
+<text x="640" y="886" font-size="16" text-anchor="middle" fill="#3A3F4A">Up to 2.5x faster answers, at a higher</text>
+<text x="640" y="908.8" font-size="16" text-anchor="middle" fill="#3A3F4A">price per token. Strictly business.</text>
 </g></g>
 <g class="cell filled" data-p="8" data-x="849.3" data-y="707.5" data-w="390.7" data-h="265.5"><title>💀 --dangerously-skip-permissions: Skips every permission check, and warns you in its own name.</title>
 <rect class="bg" x="849.3" y="707.5" width="390.7" height="265.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>

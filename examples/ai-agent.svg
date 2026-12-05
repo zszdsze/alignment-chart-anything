@@ -46,11 +46,11 @@ footnote: Columns: how much it must decide for itself · rows: how much it must 
 <rect class="bg" x="104" y="186.5" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
 <path class="band" d="M104 196.5V198.5Q104 186.5 116 186.5H461.3Q473.3 186.5 473.3 198.5V196.5Z" fill="#6997F1"/>
 <g class="body" data-p="0">
-<text x="288.7" y="262" font-size="46" text-anchor="middle">🤖</text>
-<text x="288.7" y="307.2" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Claude Code</text>
-<text x="288.7" y="339.9" font-size="16" text-anchor="middle" fill="#3A3F4A">Chooses its own next step, then</text>
-<text x="288.7" y="362.7" font-size="16" text-anchor="middle" fill="#3A3F4A">edits files and runs commands.</text>
-<text x="288.7" y="385.4" font-size="16" text-anchor="middle" fill="#3A3F4A">An agent by any definition.</text>
+<text x="288.7" y="254" font-size="46" text-anchor="middle">🤖</text>
+<text x="288.7" y="299.2" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Claude Code</text>
+<text x="288.7" y="331.9" font-size="16" text-anchor="middle" fill="#3A3F4A">Chooses its own next step, then</text>
+<text x="288.7" y="354.6" font-size="16" text-anchor="middle" fill="#3A3F4A">edits files and runs commands.</text>
+<text x="288.7" y="377.4" font-size="16" text-anchor="middle" fill="#3A3F4A">An agent by any definition.</text>
 </g></g>
 <g class="cell filled" data-p="1" data-x="487.3" data-y="186.5" data-w="369.3" data-h="232.5"><title>🔁 Claude in a GitHub Action: Pushes commits to your repo, but only when a workflow file says so.</title>
 <rect class="bg" x="487.3" y="186.5" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
@@ -66,10 +66,10 @@ footnote: Columns: how much it must decide for itself · rows: how much it must 
 <rect class="bg" x="870.7" y="186.5" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
 <path class="band" d="M870.7 196.5V198.5Q870.7 186.5 882.7 186.5H1228Q1240 186.5 1240 198.5V196.5Z" fill="#EC7B7F"/>
 <g class="body" data-p="2">
-<text x="1055.3" y="273.4" font-size="46" text-anchor="middle">🌡️</text>
-<text x="1055.3" y="318.6" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">A thermostat</text>
-<text x="1055.3" y="351.3" font-size="16" text-anchor="middle" fill="#3A3F4A">Senses the room and switches the heating.</text>
-<text x="1055.3" y="374" font-size="16" text-anchor="middle" fill="#3A3F4A">Wikipedia calls it an intelligent agent.</text>
+<text x="1055.3" y="254" font-size="46" text-anchor="middle">🌡️</text>
+<text x="1055.3" y="299.2" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">A thermostat</text>
+<text x="1055.3" y="331.9" font-size="16" text-anchor="middle" fill="#3A3F4A">Senses the room and switches the heating.</text>
+<text x="1055.3" y="354.6" font-size="16" text-anchor="middle" fill="#3A3F4A">Wikipedia calls it an intelligent agent.</text>
 </g></g>
 <g class="cell filled" data-p="3" data-x="104" data-y="432.9" data-w="369.3" data-h="232.5"><title>🔎 Deep research: Plans its own searches for many minutes, but all it does is read and report.</title>
 <rect class="bg" x="104" y="432.9" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
@@ -102,19 +102,19 @@ footnote: Columns: how much it must decide for itself · rows: how much it must 
 <rect class="bg" x="104" y="679.4" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
 <path class="band" d="M104 689.4V691.4Q104 679.4 116 679.4H461.3Q473.3 679.4 473.3 691.4V689.4Z" fill="#1B4088"/>
 <g class="body" data-p="6">
-<text x="288.7" y="766.3" font-size="46" text-anchor="middle">🧠</text>
-<text x="288.7" y="811.6" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">A reasoning model</text>
-<text x="288.7" y="844.3" font-size="16" text-anchor="middle" fill="#3A3F4A">Decides how to think about your question</text>
-<text x="288.7" y="867" font-size="16" text-anchor="middle" fill="#3A3F4A">for a minute, then only ever writes text.</text>
+<text x="288.7" y="755" font-size="46" text-anchor="middle">🧠</text>
+<text x="288.7" y="800.2" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">A reasoning model</text>
+<text x="288.7" y="832.9" font-size="16" text-anchor="middle" fill="#3A3F4A">Decides how to think about your question</text>
+<text x="288.7" y="855.6" font-size="16" text-anchor="middle" fill="#3A3F4A">for a minute, then only ever writes text.</text>
 </g></g>
 <g class="cell filled" data-p="7" data-x="487.3" data-y="679.4" data-w="369.3" data-h="232.5"><title>💬 ChatGPT, 2022: Does nothing until you type, then talks. Calling it an agent was marketing.</title>
 <rect class="bg" x="487.3" y="679.4" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
 <path class="band" d="M487.3 689.4V691.4Q487.3 679.4 499.3 679.4H844.7Q856.7 679.4 856.7 691.4V689.4Z" fill="#522D73"/>
 <g class="body" data-p="7">
-<text x="672" y="766.3" font-size="46" text-anchor="middle">💬</text>
-<text x="672" y="811.6" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">ChatGPT, 2022</text>
-<text x="672" y="844.3" font-size="16" text-anchor="middle" fill="#3A3F4A">Does nothing until you type, then talks.</text>
-<text x="672" y="867" font-size="16" text-anchor="middle" fill="#3A3F4A">Calling it an agent was marketing.</text>
+<text x="672" y="755" font-size="46" text-anchor="middle">💬</text>
+<text x="672" y="800.2" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">ChatGPT, 2022</text>
+<text x="672" y="832.9" font-size="16" text-anchor="middle" fill="#3A3F4A">Does nothing until you type, then talks.</text>
+<text x="672" y="855.6" font-size="16" text-anchor="middle" fill="#3A3F4A">Calling it an agent was marketing.</text>
 </g></g>
 <g class="cell filled" data-p="8" data-x="870.7" data-y="679.4" data-w="369.3" data-h="232.5"><title>📎 Clippy: Appeared uninvited to say &quot;It looks like you're writing a letter&quot;. Proactive, technically.</title>
 <rect class="bg" x="870.7" y="679.4" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>

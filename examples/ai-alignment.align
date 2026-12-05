@@ -1,7 +1,8 @@
 # The AI Alignment Alignment Chart
 > Nine things a language model does, sorted the old way: lawful to chaotic, good to evil
 
-footnote: Every cell links to its paper or report on the HTML page. Drag one cell onto another if you disagree.
+footnote: Every cell cites its paper or report, linked on the HTML page. Drag one cell onto another if you disagree.
+sources: on
 
 ## Lawful Good
 - 📜 Constitutional AI | Writes its principles down, then trains itself to follow them. | [Bai et al., 2022](https://arxiv.org/abs/2212.08073)

@@ -1,6 +1,6 @@
 {
   "name": "alignment",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn anything into an alignment chart: the classic Lawful Good to Chaotic Evil grid (阵营九宫格) or any two axes, with a reason in every cell, drawn as SVG, interactive HTML (click for reasons and sources, drag to swap cells, share your chart) and PNG.",
   "author": { "name": "zszdsze", "url": "https://github.com/zszdsze" },
   "homepage": "https://github.com/zszdsze/alignment-chart-anything",

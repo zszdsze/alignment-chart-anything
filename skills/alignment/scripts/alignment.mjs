@@ -12,8 +12,8 @@ import { svgToPng } from './png.mjs';
 const HELP = `alignment-chart-anything ${VERSION}: turn anything into an alignment chart
 
 Usage
-  alignment render <file.align> [-o out.svg|out.html|out.png|folder/] [--theme NAME] [--png] [--explain] [--aspect 3:4] [--scale N] [--open]
-  alignment check  <file.align> [--json] [--strict]
+  alignment render <file.align> [-o out.svg|out.html|out.png|folder/] [--theme NAME] [--png] [--explain] [--sources] [--aspect 3:4] [--scale N] [--open]
+  alignment check  <file.align> [--json] [--strict] [--lines]
   alignment png    <file.align> [-o out.png] [--scale N] [--theme NAME] [--explain] [--aspect 3:4]
   alignment new    <${Object.keys(TEMPLATES.en).join('|')}> [--lang zh] [-o file.align]
   alignment themes
@@ -26,6 +26,8 @@ Options
   --png            Also write <name>.png (needs a local Chrome, Edge, Brave or Chromium)
   --explain        Number the cells and print every reason and source under the chart
   --no-reasons     Leave the reasons out of the cells (names only)
+  --sources        Also print each pick's source (a chapter, a paper, a site) under its reason in the cell
+  --lines          check: print how every name and reason is broken into lines
   --aspect W:H     Stretch the chart to this shape with bigger text, e.g. 3:4 for 小红书, 1:1 or 4:5 for Instagram
   --scale N        PNG pixel ratio, default 2
   --open           Open the HTML in your browser when done
@@ -49,6 +51,8 @@ function parseArgs(argv) {
     else if (t === '--png') a.png = true;
     else if (t === '--explain') a.explain = 'on';
     else if (t === '--no-reasons') a.reasons = 'off';
+    else if (t === '--sources') a.sources = 'on';
+    else if (t === '--lines') a.lines = true;
     else if (t === '--open') a.open = true;
     else if (t === '--json') a.json = true;
     else if (t === '--strict') a.strict = true;
@@ -102,7 +106,7 @@ function openFile(file) {
 function cmdRender(a, forcePng = false) {
   const file = a._[1];
   const src = readSource(file);
-  const opts = { theme: a.theme, credit: a.credit, explain: a.explain, reasons: a.reasons, aspect: a.aspect };
+  const opts = { theme: a.theme, credit: a.credit, explain: a.explain, reasons: a.reasons, sources: a.sources, aspect: a.aspect };
   const res = compile(src, opts);
   printDiagnostics(file, res.diagnostics);
   if (!res.ok) {
@@ -141,7 +145,18 @@ function cmdRender(a, forcePng = false) {
 
 function cmdCheck(a) {
   const file = a._[1];
-  const res = compile(readSource(file), { theme: a.theme, explain: a.explain, reasons: a.reasons, aspect: a.aspect });
+  const res = compile(readSource(file), { theme: a.theme, explain: a.explain, reasons: a.reasons, sources: a.sources, aspect: a.aspect });
+  // --lines: how every name and reason is broken into lines, for agents that cannot look at the picture
+  if (a.lines && res.ok && !a.json) {
+    for (const p of res.scene.placed) {
+      if (!p.body.entries.length) { process.stdout.write(`${p.cell.title}: (empty)\n`); continue; }
+      for (const e of p.body.entries) {
+        process.stdout.write(`${p.cell.title}: ${[e.icon, e.lines.join(' / ')].filter(Boolean).join(' ')}\n`);
+        if (e.reason.length) process.stdout.write(`    ${e.reason.join(' / ')}\n`);
+        if (e.src.length) process.stdout.write(`    ${e.src.join(' / ')}\n`);
+      }
+    }
+  }
   if (a.json) process.stdout.write(`${JSON.stringify({ ok: res.ok, diagnostics: res.diagnostics, stats: res.stats }, null, 2)}\n`);
   else {
     printDiagnostics(file, res.diagnostics, process.stdout);
@@ -156,7 +171,7 @@ function cmdNew(a) {
   const lang = (a.lang || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
   const t = TEMPLATES[lang][kind];
   if (!t) fail(`unknown template "${kind}". Choose one of: ${Object.keys(TEMPLATES.en).join(', ')}`);
-  if (a.out) { fs.writeFileSync(a.out, t); process.stdout.write(`wrote ${a.out}\n`); }
+  if (a.out) { fs.mkdirSync(path.dirname(path.resolve(a.out)), { recursive: true }); fs.writeFileSync(a.out, t); process.stdout.write(`wrote ${a.out}\n`); }
   else process.stdout.write(t);
 }
 

@@ -8,7 +8,7 @@
 // MIT License · https://github.com/zszdsze/alignment-chart-anything
 
 function factory() {
-  const VERSION = '0.1.0';
+  const VERSION = '0.2.0';
 
   /* ======================================================================== */
   /* Themes                                                                   */
@@ -117,8 +117,55 @@ function factory() {
   const NO_LINE_END = '（《「『【〔〈“‘([{';
   const CJK = /[㐀-鿿　-〿＀-￯]/;
 
+  // Chinese is broken between words, not inside them: the words come from Intl.Segmenter, every Chinese name in
+  // the chart counts as one word (set by layout), runs of single characters go in pairs (most words have two),
+  // and a chapter (第五十四回), a number (十五万) and short （…）, “…” and 《…》 groups stay whole.
+  const HAN = /[㐀-鿿]/;
+  let keepWords = [];
+  const unitCache = new Map();
+  const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('zh', { granularity: 'word' }) : null;
+  const ATOMS = [/（[^（）\n]{1,12}）/g, /“[^“”\n]{1,8}”/g, /《[^《》\n]{1,10}》/g, /第[〇零一二三四五六七八九十百千\d]+[回章集话節节卷篇幕季]/g, /[〇零一二两三四五六七八九十百千万亿\d]{2,}/g];
+  function glueMap(para) {
+    const glue = new Uint8Array(para.length + 1); // glue[i] = 1: no break before index i
+    if (!HAN.test(para)) return glue;
+    if (segmenter) {
+      const segs = [...segmenter.segment(para)];
+      let run = [];
+      const flush = () => { // single characters in a row: pairs, with a run of three kept whole
+        for (let i = 0; i + 1 < run.length; i += 2) { glue[run[i + 1]] = 1; if (run.length - i === 3) { glue[run[i + 2]] = 1; break; } }
+        run = [];
+      };
+      for (const sg of segs) {
+        const han = HAN.test(sg.segment);
+        if (han && [...sg.segment].length === 1) { run.push(sg.index); continue; }
+        flush();
+        if (han) for (let i = sg.index + 1; i < sg.index + sg.segment.length; i++) glue[i] = 1;
+      }
+      flush();
+    }
+    const spans = [];
+    for (const w of keepWords) { let i = para.indexOf(w); while (i >= 0) { spans.push([i, i + w.length]); i = para.indexOf(w, i + 1); } }
+    for (const re of ATOMS) for (const m of para.matchAll(re)) spans.push([m.index, m.index + m[0].length]);
+    for (const [a, b] of spans) {
+      // a name inside a longer word breaks that word around it; inside, nothing breaks
+      glue[a] = HAN.test(para[a - 1] || '') && HAN.test(para[a]) && !spans.some(([x, y]) => x < a && y > a) ? 0 : glue[a];
+      if (b < para.length && HAN.test(para[b]) && HAN.test(para[b - 1]) && !spans.some(([x, y]) => x < b && y > b)) glue[b] = 0;
+      for (let i = a + 1; i < b; i++) glue[i] = 1;
+    }
+    return glue;
+  }
+
   function breakUnits(para) {
-    const raw = para.match(/[㐀-鿿　-〿＀-￯“”‘’…—·・]|[^\s㐀-鿿　-〿＀-￯“”‘’…—·・]+|\s+/gu) || [''];
+    const cacheKey = `${keepWords.join('|')}\u0000${para}`;
+    if (unitCache.has(cacheKey)) return unitCache.get(cacheKey);
+    const glue = glueMap(para);
+    const raw = [];
+    let at = 0;
+    for (const tok of para.match(/[㐀-鿿　-〿＀-￯“”‘’…—·・]|[^\s㐀-鿿　-〿＀-￯“”‘’…—·・]+|\s+/gu) || ['']) {
+      if (raw.length && glue[at] && !/^\s/.test(tok) && !/\s$/.test(raw[raw.length - 1])) raw[raw.length - 1] += tok;
+      else raw.push(tok);
+      at += tok.length;
+    }
     const out = [];
     for (const tok of raw) {
       const prev = out[out.length - 1];
@@ -126,10 +173,15 @@ function factory() {
       if (prev !== undefined && !space(tok) && !space(prev) && (NO_LINE_START.includes(tok[0]) || NO_LINE_END.includes(prev.slice(-1)) || (tok === '—' && prev.endsWith('—')))) out[out.length - 1] = prev + tok;
       else out.push(tok);
     }
+    if (unitCache.size > 4000) unitCache.clear();
+    unitCache.set(cacheKey, out);
     return out;
   }
+  // a word wider than the line is broken between its characters after all
+  const fitUnits = (units, size, max, bold) => units.flatMap((u) => (HAN.test(u) && textWidth(u.trim(), size, bold) > max ? u.match(/[㐀-鿿　-〿＀-￯“”‘’…—·・][，。、；：！？）》」』】〕〉”’…·・,.;:!?)\]}]*|[^㐀-鿿　-〿＀-￯“”‘’…—·・]+/gu) || [u] : [u]));
 
   function wrapUnits(units, size, max, bold = false) {
+    units = fitUnits(units, size, max, bold);
     const out = [];
     let line = '';
     for (const unit of units) {
@@ -150,7 +202,9 @@ function factory() {
   function wrapEven(text, size, max, bold = false) {
     const g = wrapText(text, size, max, bold);
     if (g.length < 2) return g;
-    let lo = max * 0.4, hi = max, best = g;
+    // evening the lines never narrows them below the widest word, which would break it
+    const widestUnit = Math.max(0, ...String(text).split('\n').flatMap((para) => breakUnits(para)).map((u) => textWidth(u.trim(), size, bold)));
+    let lo = Math.max(max * 0.4, Math.min(widestUnit, max)), hi = max, best = g;
     for (let i = 0; i < 7; i++) {
       const mid = (lo + hi) / 2, t = wrapText(text, size, mid, bold);
       if (t.length === g.length && widest(t, size, bold) <= mid + 0.01) { best = t; hi = mid; } else lo = mid;
@@ -164,6 +218,7 @@ function factory() {
     const toks = [];
     for (const u of breakUnits(text)) {
       if (/^\s+$/.test(u) || textWidth(u, size, true) <= max) { toks.push({ s: u }); continue; }
+      if (HAN.test(u)) { fitUnits([u], size, max, true).forEach((x, i) => toks.push({ s: x, mid: i > 0, hy: true })); continue; }
       const parts = u.split(/(?<=[^\s-]-)(?=[^-\s])|(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])|(?<=[/_.])(?=\w)/);
       parts.forEach((x, i) => toks.push({ s: x, mid: i > 0, hy: i > 0 && /[-/_.]$/.test(parts[i - 1]) }));
     }
@@ -197,6 +252,11 @@ function factory() {
     return String(label).replace(/-\n/g, '-').replace(/([㐀-鿿　-〿＀-￯])\n|\n(?=[㐀-鿿　-〿＀-￯])/g, '$1').replace(/\n/g, ' ');
   }
 
+  // Markdown marks are not drawn: **bold**, __bold__ and `code` keep their text and lose the marks.
+  function unmark(t) {
+    return String(t).replace(/\*\*([^*\n]+)\*\*/g, '$1').replace(/(^|[^\w])__([^_\n]+)__(?!\w)/g, '$1$2').replace(/`([^`\n]+)`/g, '$1');
+  }
+
   function ellipsize(s, fs, max, bold = false) {
     let out = s;
     while (out.length > 1 && textWidth(`${out}…`, fs, bold) > max) out = out.slice(0, -1);
@@ -225,7 +285,7 @@ function factory() {
   function splitList(v) {
     const t = String(v || '').trim();
     if (!t) return [];
-    for (const re of [/\s*[|｜]\s*/, /\s*[,，、;；]\s*/, /\s+\/\s+|\s*／\s*/]) {
+    for (const re of [/\s*[|｜]\s*/, /\s*[,，、;；]\s*/, /\s*[/／]\s*/]) {
       const parts = t.split(re).map((x) => x.trim()).filter(Boolean);
       if (parts.length > 1) return parts;
     }
@@ -241,6 +301,29 @@ function factory() {
     }
     if (norm(col) === norm(row)) return lang === 'zh' ? `绝对${col}` : `True ${col}`;
     return lang === 'zh' ? `${col}·${row}` : `${col} · ${row}`;
+  }
+
+  // The cell name closest to a misspelt heading: ' (did you mean "Lawful Neutral"?)', or ''.
+  function suggest(heading, grid) {
+    const h = norm(heading);
+    if (h.length < 4) return '';
+    const dist = (a, b) => {
+      let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+      for (let i = 1; i <= a.length; i++) {
+        const cur = [i];
+        for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = cur;
+      }
+      return prev[b.length];
+    };
+    let best = null;
+    for (let r = 0; r < grid.rows.length; r++) for (let c = 0; c < grid.columns.length; c++) {
+      for (const lang of grid.custom ? ['en'] : ['en', 'zh']) {
+        const name = defaultTitle(grid, c, r, lang), d = dist(h, norm(name));
+        if (!best || d < best.d) best = { d, name };
+      }
+    }
+    return best && best.d > 0 && best.d <= Math.max(2, Math.round(h.length * 0.2)) ? ` (did you mean "${best.name}"?)` : '';
   }
 
   // Which cell a heading names: a column and a row in either order ("Lawful Good", "Good Lawful", "守序善良"),
@@ -264,9 +347,9 @@ function factory() {
   /* Parser                                                                   */
   /* ======================================================================== */
 
-  const SETTINGS = ['theme', 'footnote', 'explain', 'reasons', 'credit', 'lang', 'aspect', 'width', 'columns', 'rows'];
+  const SETTINGS = ['theme', 'footnote', 'explain', 'reasons', 'sources', 'credit', 'lang', 'aspect', 'width', 'columns', 'rows'];
   // the settings can be written in Chinese too: "页脚：……", "比例：3:4", "横轴：守序 | 中立 | 混乱"
-  const ZH_SETTINGS = { 主题: 'theme', 页脚: 'footnote', 脚注: 'footnote', 解释: 'explain', 理由: 'reasons', 署名: 'credit', 语言: 'lang', 比例: 'aspect', 宽度: 'width', 列: 'columns', 横轴: 'columns', 行: 'rows', 纵轴: 'rows' };
+  const ZH_SETTINGS = { 主题: 'theme', 页脚: 'footnote', 脚注: 'footnote', 解释: 'explain', 理由: 'reasons', 出处: 'sources', 来源: 'sources', 署名: 'credit', 语言: 'lang', 比例: 'aspect', 宽度: 'width', 列: 'columns', 横轴: 'columns', 行: 'rows', 纵轴: 'rows' };
 
   function parseAspect(v) {
     const t = String(v ?? '').trim();
@@ -299,13 +382,18 @@ function factory() {
     let source = parts.slice(2).join(' | ').trim();
     let m;
     if ((m = /^\[([^\]]+)\]\((\S+?)\)$/.exec(label))) { label = m[1]; if (!source) source = m[2]; }
-    label = label.replace(/^\*\*(.+)\*\*$/, '$1').replace(/^__(.+)__$/, '$1').replace(/^`(.+)`$/, '$1').replace(/\\n/g, '\n').trim();
-    const note = (parts[1] || '').trim();
+    const lead = splitIcon(label.trim());
+    label = unmark(lead.text).replace(/\\n/g, '\n').trim();
+    if (lead.icon) label = label ? `${lead.icon} ${label}` : lead.icon;
+    const breaks = unmark((parts[1] || '').trim()).replace(/\\n/g, '\n');
+    const note = plainLabel(breaks);
     if (!label) return null;
     let sourceTitle = '';
     if ((m = /^\[([^\]]+)\]\((https?:\/\/\S+?)\)$/.exec(source))) { sourceTitle = m[1].trim(); source = m[2]; }
+    const words = (t) => (t.match(/[㐀-鿿]/g) || []).length / 2 + (t.replace(/[㐀-鿿]/g, ' ').match(/[^\s]+/g) || []).length;
+    if (parts.length === 3 && !sourceTitle && !/^https?:\/\//.test(source) && words(note) <= 3 && words(source) >= 4 && /[.!?。！？]$/.test(source)) diag('warn', 'separator', `"${plainLabel(label)}" has a short reason ("${note}") and a source that reads like a sentence ("${source}"). If the name or reason contains a "|" (a shell pipe, say), write it as \\| or put it in backticks; otherwise the reason goes second and the source third.`, ln);
     if (parts.length > 3) diag('warn', 'separator', `"${plainLabel(label)}" has ${parts.length - 1} "|" separators, but an item takes at most two (name | reason | source), so the rest went into the source. Write \\| for a "|" that is part of the text, or put commands in backticks.`, ln);
-    return { label, note, source, sourceTitle, ln, end: ln };
+    return { label, note, breaks: breaks.includes('\n') ? breaks : '', source, sourceTitle, ln, end: ln };
   }
 
   const linesOf = (src) => String(src ?? '').replace(/^﻿/, '').replace(/\r\n?/g, '\n').split('\n');
@@ -340,7 +428,10 @@ function factory() {
       if (/^\s*\/\//.test(line)) return;
       if (!line.trim()) { last = null; return; }
       if (last && /^\s{2,}\S/.test(line) && !/^\s*(?:[-*•+]|\d{1,3}[.)、])\s*/.test(line)) {
-        last.note = last.note ? `${last.note}${/[㐀-鿿，。]$/.test(last.note) ? '' : ' '}${line.trim()}` : line.trim();
+        const more = unmark(line.trim()).replace(/\\n/g, '\n');
+        const glue = /[㐀-鿿，。]$/.test(last.note) ? '' : ' ';
+        if (last.breaks || more.includes('\n')) last.breaks = last.note ? `${last.breaks || last.note}${glue}${more}` : more;
+        last.note = last.note ? `${last.note}${glue}${plainLabel(more)}` : plainLabel(more);
         last.end = ln;
         return;
       }
@@ -368,7 +459,7 @@ function factory() {
       }
       if ((m = /^([A-Za-z][\w-]*|[一-鿿]{1,3})\s*[:：]\s*(.*)$/.exec(line.trim())) && (/^[A-Za-z]/.test(m[1]) || ZH_SETTINGS[m[1]])) {
         const key = ZH_SETTINGS[m[1]] || m[1].toLowerCase();
-        if (SETTINGS.includes(key)) { doc.options[key] = m[2].trim(); doc.optionLines[key] = ln; }
+        if (SETTINGS.includes(key)) { doc.options[key] = m[2].trim(); doc.optionLines[key] = ln; (doc.optionNames ||= {})[key] = m[1]; }
         else diag('warn', 'option', `Unknown setting "${m[1]}". Settings are: ${SETTINGS.join(', ')}.`, ln);
         last = null;
         return;
@@ -380,11 +471,22 @@ function factory() {
     doc.lang = docLang(doc);
 
     // the grid: the classic three by three, or the columns and rows the file names
-    const cols = splitList(O.columns), rows = splitList(O.rows);
+    // an axis may have a title before its labels: "columns: Loyalty to Liu Bei: Die-hard | Wavering | Turncoat"
+    const axisOf = (v) => {
+      const m = /^([^|｜:：,，、/／]{1,40})[:：]\s*(.+)$/.exec(String(v || '').trim());
+      if (m && splitList(m[2]).length >= 2) return { title: m[1].trim(), list: splitList(m[2]) };
+      return { title: '', list: splitList(v) };
+    };
+    const colAxis = axisOf(O.columns), rowAxis = axisOf(O.rows);
+    const cols = colAxis.list, rows = rowAxis.list;
     const okCount = (list, key) => {
       if (!O[key]) return false;
       if (list.length >= 2 && list.length <= 5) return true;
-      diag('warn', 'axes', `"${key}: ${O[key]}" names ${list.length} ${key}, but a chart takes 2 to 5, so ${list.length < 2 ? 'the classic three are used' : 'only the first 5 are used'}. Separate them with "|": "${key}: ${key === 'columns' ? 'Lawful | Neutral | Chaotic' : 'Good | Neutral | Evil'}".`, OL[key]);
+      const name = (doc.optionNames && doc.optionNames[key]) || key, sep = /[㐀-鿿]/.test(name) ? '：' : ': ';
+      const guess = String(O[key]).split(/[\s,，、;；/／|｜]+/).filter(Boolean);
+      const example = guess.length >= 2 && guess.length <= 5 ? guess.join(' | ') : key === 'columns' ? 'Lawful | Neutral | Chaotic' : 'Good | Neutral | Evil';
+      const what = key === 'columns' ? (list.length === 1 ? 'column' : 'columns') : (list.length === 1 ? 'row' : 'rows');
+      diag('warn', 'axes', `"${name}${sep}${O[key]}" names ${list.length} ${what}, but a chart takes 2 to 5, so ${list.length < 2 ? 'the classic three are used' : 'only the first 5 are used'}. Separate the labels with "|": "${name}${sep}${example}".`, OL[key]);
       return list.length > 5;
     };
     const useCols = okCount(cols, 'columns'), useRows = okCount(rows, 'rows');
@@ -394,6 +496,7 @@ function factory() {
       rows: useRows ? rows.slice(0, 5) : base.rows.slice(),
       custom: useCols || useRows,
       showColumns: useCols, showRows: useRows,
+      columnsTitle: useCols ? colAxis.title : '', rowsTitle: useRows ? rowAxis.title : '',
     };
     doc.grid = grid;
     const C = grid.columns.length, R = grid.rows.length, N = C * R;
@@ -413,6 +516,11 @@ function factory() {
     const freeCells = cells.filter((c) => !taken.has(c.pos));
     unplaced.forEach((h, j) => {
       const cell = freeCells[j];
+      if (!cell && h.dup) {
+        diag('warn', 'duplicate-cell', `Two headings name the same cell ("${h.dup.title}" on line ${h.dup.ln} and "${h.text}" on line ${h.ln}), and the grid has no free cell left, so the second and what is under it are left out. Give each cell one heading.`, h.ln);
+        h.items.forEach((it) => { it.dropped = true; });
+        return;
+      }
       if (!cell) {
         diag('warn', 'too-many-cells', `There are more headings than the ${C}×${R} grid has cells, so "${h.text || h.items[0]?.label || '?'}" (line ${h.ln}) and what is under it are left out. ${grid.custom ? 'Add a column or a row to "columns:" or "rows:", or' : 'Set "columns:" and "rows:" for a bigger grid, or'} merge cells.`, h.ln);
         h.items.forEach((it) => { it.dropped = true; });
@@ -421,7 +529,7 @@ function factory() {
       Object.assign(cell, { title: h.text, color: h.color, items: h.items, ln: h.ln, head: h });
       h.pos = cell.pos;
       if (h.dup) diag('warn', 'duplicate-cell', `Two headings name the same cell ("${h.dup.title}" on line ${h.dup.ln} and "${h.text}" on line ${h.ln}), so the second fills the next free cell, ${defaultTitle(grid, cell.c, cell.r, doc.lang)}. Give each cell one heading.`, h.ln);
-      else if (anyNamed && h.text) diag('warn', 'cell', `"## ${h.text}" does not name a column and a row${grid.custom ? ` (columns: ${grid.columns.join(', ')}; rows: ${grid.rows.join(', ')})` : ' ("Lawful Good", "True Neutral", "守序善良")'}, so it fills the next free cell, ${defaultTitle(grid, cell.c, cell.r, doc.lang)}.`, h.ln);
+      else if (anyNamed && h.text) diag('warn', 'cell', `"## ${h.text}" does not name a column and a row${suggest(h.text, grid)}${grid.custom ? ` (columns: ${grid.columns.join(', ')}; rows: ${grid.rows.join(', ')})` : ' ("Lawful Good", "True Neutral", "守序善良")'}, so it fills the next free cell, ${defaultTitle(grid, cell.c, cell.r, doc.lang)}.`, h.ln);
     });
     if (!anyNamed && doc.headings.length > 1 && doc.headings.some((h) => h.text)) diag('info', 'cell', `No heading names a column and a row, so the cells are filled in reading order, left to right and top to bottom. Name them ("## Lawful Good", "## 守序善良"${grid.custom ? `, or "## ${grid.columns[0]} ${grid.rows[0]}"` : ''}) to place them yourself.`, doc.headings[0].ln);
     for (const cell of cells) if (!cell.title) cell.title = defaultTitle(grid, cell.c, cell.r, doc.lang);
@@ -545,11 +653,13 @@ function factory() {
     const info = (code, message, line) => diags.push({ level: 'info', code, message, line });
     const theme = resolveTheme(opts.theme || doc.options.theme) || resolveTheme('classic');
     const lang = doc.lang;
+    keepWords = [...new Set(doc.items.flatMap((it) => (plainLabel(splitIcon(it.label).text).match(/[㐀-鿿]{2,6}/g) || [])))].sort((a, b) => b.length - a.length);
     const ui = UI[lang];
     const font = lang === 'zh' ? SANS_ZH : theme.font;
     const titleFont = lang === 'zh' ? (theme.titleFont === SERIF ? SERIF_ZH : SANS_ZH) : theme.titleFont;
     const explain = flag(opts.explain ?? doc.options.explain, false);
     const showReasons = flag(opts.reasons ?? doc.options.reasons, true);
+    const showSources = flag(opts.sources ?? doc.options.sources, false);
     const credit = opts.credit === false ? false : flag(doc.options.credit, true);
     const { grid, cells } = doc;
     const C = grid.columns.length, R = grid.rows.length;
@@ -566,7 +676,7 @@ function factory() {
     const hs = aspect ? 1.25 : 1;
 
     /* ---------- header ---------- */
-    const TFS = 46 * k * hs, SFS = 19 * k * hs;
+    const TFS = 46 * k * hs, SFS = 19 * k * (aspect ? 1.45 : 1);
     const titleLines = doc.title ? wrapEven(doc.title, TFS, W - 2 * M, true) : [];
     const subLines = doc.subtitle ? doc.subtitle.split('\n').flatMap((s) => wrapText(s, SFS, W - 2 * M)) : [];
     let y = M + (titleLines.length ? TFS * 0.9 : 0);
@@ -577,19 +687,28 @@ function factory() {
     const boardY = y;
 
     /* ---------- axis labels (only when the file names its own columns or rows) ---------- */
-    const AFS = 20 * k;
-    const AXW = grid.showRows ? 2 * AFS * 1.2 + 16 * k : 0;
+    const AFS = 20 * k * (aspect ? 1.4 : 1);
+    // axis titles, in grey: the columns' centred above their labels, the rows' in the corner above the row labels
+    const ATFS = AFS * 0.85;
+    const upright = (t) => lang === 'zh' && /^[㐀-鿿]{1,8}$/.test(t);
+    const AXW = grid.showRows ? (grid.rows.every((l) => upright(l)) ? AFS * 1.3 : 2 * AFS * 1.2) + 16 * k : 0;
     const gx0 = M + AXW;
     const cellW = (W - M - gx0 - (C - 1) * GAP) / C;
     const colLabels = grid.showColumns ? grid.columns.map((l) => { const ls = wrapEven(l, AFS, cellW - 12 * k, true); return ls.length > 2 ? [ls[0], ellipsize(ls.slice(1).join(' '), AFS, cellW - 12 * k, true)] : ls; }) : [];
-    const AXH = grid.showColumns ? Math.max(...colLabels.map((l) => l.length)) * AFS * 1.2 + 14 * k : 0;
+    const colTitleH = grid.columnsTitle ? ATFS * 1.6 : 0;
+    // the corner reaches from the left margin to the first column's label
+    const cornerW = AXW + (grid.showColumns ? (cellW - widest(colLabels[0], AFS)) / 2 : cellW) - 10 * k;
+    let rowTitleLines = grid.rowsTitle ? wrapEven(grid.rowsTitle, ATFS, cornerW, true) : [];
+    if (rowTitleLines.length > 2) rowTitleLines = [rowTitleLines[0], ellipsize(rowTitleLines.slice(1).join(lang === 'zh' ? '' : ' '), ATFS, cornerW, true)];
+    const labelsH = Math.max(grid.showColumns ? Math.max(...colLabels.map((l) => l.length)) * AFS * 1.2 : 0, rowTitleLines.length * ATFS * 1.2);
+    const AXH = grid.showColumns || rowTitleLines.length ? colTitleH + labelsH + 14 * k : 0;
     const gy0 = boardY + AXH;
 
     // English band names are drawn in capitals, as on the classic chart
     const upper = (t) => (lang === 'en' && /^[A-Za-z][A-Za-z '’&.,-]*$/.test(t) ? t.toUpperCase() : t);
 
     /* ---------- footer and the explained list ---------- */
-    const FFS = 13 * k * hs;
+    const FFS = 13 * k * (aspect ? 1.35 : 1);
     const footLines = doc.options.footnote ? wrapText(doc.options.footnote, FFS, W - 2 * M - (credit ? 290 * k : 0)) : [];
     const footH = footLines.length || credit ? 22 * k + Math.max(footLines.length, 1) * FFS * 1.45 : 0;
     const explainBlock = explain ? explainList() : null;
@@ -644,23 +763,39 @@ function factory() {
             found.push(['warn', 'label', `The name "${plainLabel(x.it.label)}" is too long for its cell and is cut off. Keep names to a few words and put the rest in the reason after "|".`, x.it.ln]);
           }
           const rfs = RFS * (multi(p) < 1 ? 0.92 : 1);
-          let reason = showReasons && x.it.note ? wrapEven(x.it.note, rfs, textW) : [];
+          let reason = showReasons && x.it.note ? wrapEven(x.it.breaks || x.it.note, rfs, textW) : [];
           const maxR = cells[p].items.length > 1 ? 3 : 6;
           if (reason.length > maxR) { reason = [...reason.slice(0, maxR - 1), ellipsize(reason.slice(maxR - 1).join(lang === 'zh' ? '' : ' '), rfs, textW)]; cut.push(x.it); }
           const iconH = x.icon ? ICON * multi(p) * (x.text ? 1.12 : 1.3) : 0;
-          const h = iconH + (x.icon && x.text ? 4 * k : 0) + lines.length * fs * 1.14 + (reason.length ? 8 * k * s + reason.length * rfs * 1.42 : 0);
-          return { it: x.it, icon: x.icon, iconSize: ICON * multi(p) * (x.text ? 1 : 1.3), iconH, text: x.text, lines, fs, reason, rfs, h };
+          const sfs = rfs * 0.8;
+          let src = [];
+          if (showSources && x.it.source) {
+            const t = x.it.sourceTitle || (/^https?:\/\//.test(x.it.source) ? x.it.source.replace(/^https?:\/\/(www\.)?/, '').replace(/[/?#].*$/, '') : x.it.source);
+            src = wrapEven(lang === 'zh' ? `——${t}` : `— ${t}`, sfs, textW);
+            if (src.length > 2) src = [src[0], ellipsize(src.slice(1).join(lang === 'zh' ? '' : ' '), sfs, textW)];
+          }
+          const h = iconH + (x.icon && x.text ? 4 * k : 0) + lines.length * fs * 1.14 + (reason.length ? 8 * k * s + reason.length * rfs * 1.42 : 0) + (src.length ? 6 * k * s + src.length * sfs * 1.35 : 0);
+          return { it: x.it, icon: x.icon, iconSize: ICON * multi(p) * (x.text ? 1 : 1.3), iconH, text: x.text, lines, fs, reason, rfs, src, sfs, h };
         });
         const between = 16 * k * s;
         const h = entries.reduce((a, e) => a + e.h, 0) + Math.max(0, entries.length - 1) * between;
-        return { entries, h, between };
+        const above = entries.length ? entries[0].iconH + (entries[0].icon && entries[0].text ? 4 * k : 0) : 0;
+        return { entries, h, between, above };
       });
-      const bodyH = Math.max(cellW * 0.42, ...bodies.map((b) => b.h + 2 * CP + (explain ? 14 * k : 0)));
+      // in each row the names start at one height: the pictures above them line up at the bottom, and the row's
+      // contents are centred as one block
+      const rowsAB = Array.from({ length: R }, (_, r) => {
+        const inRow = bodies.filter((b, p) => cells[p].r === r && b.entries.length);
+        const A = Math.max(0, ...inRow.map((b) => b.above)), B = Math.max(0, ...inRow.map((b) => b.h - b.above));
+        return { A, B };
+      });
+      const bodyH = Math.max(cellW * 0.42, ...rowsAB.map((x) => x.A + x.B + 2 * CP + (explain ? 14 * k : 0)));
       const cellH = HB + bodyH;
       const gridH = R * cellH + (R - 1) * GAP;
-      return { s, NFS, RFS, HFS, HB, bands, cellH, bodyH, gridH, bodies, found, cut };
+      return { s, NFS, RFS, HFS, HB, bands, cellH, bodyH, gridH, bodies, rowsAB, found, cut };
     }
-    const natural = (P) => gy0 + P.gridH + footH + M * 0.75 + (explainBlock ? explainBlock.h : 0);
+    const tailH = footH + M * 0.75 + (explainBlock ? M * 0.75 + explainBlock.h - 20 * k : 0);
+    const natural = (P) => gy0 + P.gridH + tailH;
 
     /* ---------- the text scale, and the shape ---------- */
     let P = pack(1);
@@ -683,27 +818,40 @@ function factory() {
       }
     }
     for (const [level, code, message, line] of P.found) diags.push({ level, code, message, line });
+    const wordsOf = (t) => (t.match(/[㐀-鿿]/g) || []).length / 2 + (t.replace(/[㐀-鿿]/g, ' ').match(/[^\s]+/g) || []).length;
+    const long = showReasons ? doc.items.filter((it) => !P.cut.includes(it) && wordsOf(it.note) > 25) : [];
+    if (long.length) info('long-reason', `${long.length === 1 ? 'The reason' : `${long.length} reasons, the first`} for "${plainLabel(long[0].label)}" ${long.length === 1 ? 'runs' : 'run'} to about ${Math.round(wordsOf(long[0].note))} words${lang === 'zh' ? ' (two Chinese characters count as one)' : ''}. Every cell in a row is as tall as its longest reason, so one long reason leaves the others with empty space; one sentence of 8 to 20 words (15 to 40 Chinese characters) reads best.`, long[0].ln);
+    const firsts = cells.filter((c) => c.items.length).map((c) => splitIcon(c.items[0].label).icon);
+    const withIcon = firsts.filter(Boolean).length;
+    if (withIcon && withIcon < firsts.length) info('emoji', `${withIcon} of ${firsts.length} filled cells start their pick with an emoji, which becomes its picture, and ${firsts.length - withIcon} do not. Give every cell a picture, or none, so the chart looks even.`, (cells.find((c) => c.items.length && !splitIcon(c.items[0].label).icon) || {}).ln);
     if (P.cut.length) info('long-reason', `${P.cut.length === 1 ? 'The reason' : `${P.cut.length} reasons, the first`} for "${plainLabel(P.cut[0].label)}" ${P.cut.length === 1 ? 'is' : 'are'} too long to show whole in ${P.cut.length === 1 ? 'its cell' : 'their cells'} and ${P.cut.length === 1 ? 'is' : 'are'} cut short. Keep a reason to one punchy sentence; the HTML page and "explain: on" show it whole.`, P.cut[0].ln);
 
     /* ---------- place everything ---------- */
     const placed = cells.map((cell, p) => {
       const x = gx0 + cell.c * (cellW + GAP), yy = gy0 + cell.r * (P.cellH + GAP);
-      return { cell, pos: p, x, y: yy, w: cellW, h: P.cellH, band: P.bands[p], body: P.bodies[p] };
+      const { A, B } = P.rowsAB[cell.r];
+      const oy = (P.bodyH - A - B) / 2 + (A - P.bodies[p].above);
+      return { cell, pos: p, x, y: yy, w: cellW, h: P.cellH, band: P.bands[p], body: P.bodies[p], oy };
     });
     const axes = {
-      cols: grid.showColumns ? colLabels.map((lines, c) => ({ lines, x: gx0 + c * (cellW + GAP) + cellW / 2, y: boardY })) : [],
+      cols: grid.showColumns ? colLabels.map((lines, c) => ({ lines, x: gx0 + c * (cellW + GAP) + cellW / 2, y: boardY + colTitleH })) : [],
       rows: grid.showRows ? grid.rows.map((l, r) => {
+        // Chinese labels stand upright, one character under another, when they fit the cell's height
+        if (upright(l) && [...l].length * AFS * 1.15 <= P.cellH - 16 * k) return { upright: [...l], x: M, y: gy0 + r * (P.cellH + GAP) + P.cellH / 2 };
         let lines = wrapEven(l, AFS, P.cellH - 16 * k, true);
         if (lines.length > 2) lines = [lines[0], ellipsize(lines.slice(1).join(' '), AFS, P.cellH - 16 * k, true)];
         return { lines, x: M, y: gy0 + r * (P.cellH + GAP) + P.cellH / 2 };
       }) : [],
-      AFS, AXW,
+      AFS, AXW, ATFS,
+      colTitle: grid.columnsTitle ? { text: ellipsize(grid.columnsTitle, ATFS, W - gx0 - M, true), x: gx0 + (W - M - gx0) / 2, y: boardY + ATFS * 0.95 } : null,
+      rowTitle: rowTitleLines.length ? { lines: rowTitleLines, centre: widest(rowTitleLines, ATFS) <= AXW - 8 * k, x: M, y: boardY + colTitleH } : null,
     };
     const gridBottom = gy0 + P.gridH;
-    const footY = gridBottom + (footH ? 22 * k + FFS : 0);
-    const bottomY = gridBottom + footH + M * 0.75;
-    if (explainBlock) explainBlock.y = bottomY;
-    const H = Math.ceil(bottomY + (explainBlock ? explainBlock.h : 0));
+    // the explained list comes straight after the grid, and the footnote and credit close the picture
+    let after = gridBottom;
+    if (explainBlock) { explainBlock.y = gridBottom + M * 0.75; after = explainBlock.y + explainBlock.h - 20 * k; }
+    const footY = after + (footH ? 22 * k + FFS : 0);
+    const H = Math.ceil(after + footH + M * 0.75);
 
     // the explained list: every cell with its items and their reasons, in two columns under the chart
     function explainList() {
@@ -759,7 +907,7 @@ function factory() {
 
     return {
       doc, theme, lang, ui, font, titleFont, W, H, k, M, GAP, CP, HB: P.HB, HFS: P.HFS, cellW, cellH: P.cellH, NFS: P.NFS, RFS: P.RFS, scale: P.s,
-      header, boardY, gx0, gy0, axes, placed, colors, footLines, footY, FFS, credit, explain, showReasons, explainBlock, diagnostics: diags,
+      header, boardY, gx0, gy0, axes, placed, colors, footLines, footY, FFS, credit, explain, showReasons, showSources, explainBlock, diagnostics: diags,
     };
   }
 
@@ -770,7 +918,7 @@ function factory() {
   function renderSVG(scene, src = '') {
     const { theme: T, W, H, k, M, header } = scene;
     const o = [];
-    o.push(`<svg xmlns="http://www.w3.org/2000/svg" class="alignment" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family='${scene.font}' data-caret="${T.caret}">`);
+    o.push(`<svg xmlns="http://www.w3.org/2000/svg" class="alignment" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family='${scene.font}' data-caret="${T.caret}"${scene.lang === 'zh' ? ' xml:lang="zh-CN"' : ''}>`);
     o.push(`<metadata id="alignment-source" data-generator="alignment-chart-anything ${VERSION}"><![CDATA[${String(src).replace(/]]>/g, ']]]]><![CDATA[>')}]]></metadata>`);
     o.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="${T.page}"/>`);
 
@@ -782,7 +930,17 @@ function factory() {
     // axis labels
     const A = scene.axes;
     for (const a of A.cols) a.lines.forEach((l, j) => o.push(`<text x="${r1(a.x)}" y="${r1(a.y + A.AFS * 0.95 + j * A.AFS * 1.2)}" font-size="${r1(A.AFS)}" font-weight="800" text-anchor="middle" fill="${T.ink}">${esc(l)}</text>`));
+    if (A.colTitle) o.push(`<text x="${r1(A.colTitle.x)}" y="${r1(A.colTitle.y)}" font-size="${r1(A.ATFS)}" font-weight="700" text-anchor="middle" fill="${T.muted}">${esc(A.colTitle.text)}</text>`);
+    if (A.rowTitle) {
+      const t = A.rowTitle;
+      t.lines.forEach((l, j) => o.push(`<text x="${r1(t.centre ? t.x + A.AXW / 2 - 8 * k : t.x)}" y="${r1(t.y + A.ATFS * 0.95 + j * A.ATFS * 1.2)}" font-size="${r1(A.ATFS)}" font-weight="700"${t.centre ? ' text-anchor="middle"' : ''} fill="${T.muted}">${esc(l)}</text>`));
+    }
     for (const a of A.rows) {
+      if (a.upright) {
+        const cx = a.x + A.AXW / 2 - 8 * k;
+        a.upright.forEach((c, j) => o.push(`<text x="${r1(cx)}" y="${r1(a.y + (j - (a.upright.length - 1) / 2) * A.AFS * 1.15 + A.AFS * 0.35)}" font-size="${r1(A.AFS)}" font-weight="800" text-anchor="middle" fill="${T.ink}">${esc(c)}</text>`));
+        continue;
+      }
       const n = a.lines.length;
       a.lines.forEach((l, j) => {
         const cx = a.x + A.AXW / 2 - 8 * k + (j - (n - 1) / 2) * A.AFS * 1.2 + A.AFS * 0.35;
@@ -808,7 +966,7 @@ function factory() {
       const top = y + hb, bh = h - hb;
       if (!filled) o.push(`<text x="${r1(x + w / 2)}" y="${r1(top + bh / 2 + 14 * k)}" font-size="${r1(40 * k)}" font-weight="300" text-anchor="middle" fill="${T.muted}" fill-opacity=".5">?</text>`);
       else {
-        let yy = top + (bh - body.h) / 2 + (scene.explain ? 7 * k : 0);
+        let yy = top + p.oy + (scene.explain ? 7 * k : 0);
         const cx = x + w / 2;
         body.entries.forEach((e, ei) => {
           if (ei > 0) {
@@ -824,6 +982,11 @@ function factory() {
             yy += 8 * k * scene.scale;
             e.reason.forEach((l, j) => o.push(`<text x="${r1(cx)}" y="${r1(yy + j * e.rfs * 1.42 + e.rfs * 0.95)}" font-size="${r1(e.rfs)}" text-anchor="middle" fill="${T.soft}">${esc(l)}</text>`));
             yy += e.reason.length * e.rfs * 1.42;
+          }
+          if (e.src.length) {
+            yy += 6 * k * scene.scale;
+            e.src.forEach((l, j) => o.push(`<text x="${r1(cx)}" y="${r1(yy + j * e.sfs * 1.35 + e.sfs * 0.95)}" font-size="${r1(e.sfs)}" text-anchor="middle" fill="${T.muted}">${esc(l)}</text>`));
+            yy += e.src.length * e.sfs * 1.35;
           }
           yy += body.between;
         });
@@ -939,9 +1102,9 @@ function factory() {
     const ui = zh
       ? { lang: 'zh-CN', hint: '点格子看理由 · 把一格拖到另一格上，两格互换', close: '关闭', source: '来源：', paren: ['（', '）'], explained: '每一格的理由', made: '用 alignment-chart-anything 绘制 · 开源免费，AI 帮你做阵营九宫格',
         reset: '还原', link: '复制链接', copySrc: '复制 .align', copied: '已复制', summary: (n, all) => `${n} 格阵营图${all ? '，每一格都有理由' : ''}。` }
-      : { lang: 'en', hint: 'Click a cell for the reason · drag one cell onto another to swap them', close: 'Close', source: 'Source: ', paren: [' (', ')'], explained: 'Why each one is where it is', made: 'Made with alignment-chart-anything, a free, open-source AI alignment chart maker',
+      : { lang: 'en', hint: 'Click a cell for the reason · drag one cell onto another to swap them', close: 'Close', source: 'Source: ', paren: [' (', ')'], explained: 'Why each one is where it is', made: 'Made with alignment-chart-anything, a free, open-source alignment chart maker',
         reset: 'Reset', link: 'Copy link', copySrc: 'Copy .align', copied: 'Copied', summary: (n, all) => `An alignment chart in ${n} cells${all ? ', each with its reason' : ''}.` };
-    const sub = plainLabel(doc.subtitle || '').trim();
+    const sub = String(doc.subtitle || '').split('\n').map((l) => plainLabel(l).trim()).filter(Boolean).join(zh ? '；' : ' · ');
     const summary = ui.summary(doc.cells.length, doc.items.length > 0 && doc.items.every((it) => it.note));
     const description = sub ? `${sub}${/[.!?。！？]$/.test(sub) ? '' : zh ? '。' : '.'}${zh ? '' : ' '}${summary}` : summary;
     const isUrl = (u) => /^https?:\/\/\S+$/.test(u);
@@ -953,7 +1116,7 @@ function factory() {
     }).join('')}`).join('')}</section>`;
     const data = JSON.stringify({
       src: String(src),
-      opts: { theme: scene.theme.id, explain: scene.explain ? 'on' : 'off', reasons: scene.showReasons ? 'on' : 'off', aspect: opts.aspect, width: scene.W, credit: scene.credit },
+      opts: { theme: scene.theme.id, explain: scene.explain ? 'on' : 'off', reasons: scene.showReasons ? 'on' : 'off', sources: scene.showSources ? 'on' : 'off', aspect: opts.aspect, width: scene.W, credit: scene.credit },
     }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
     const core = JSON.stringify(`(${factory.toString()})()`).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
     const dark = luminance(T.page) < 0.3;
@@ -1135,7 +1298,7 @@ ${scene.credit ? `<footer class="made"><a href="https://github.com/zszdsze/align
     try {
       scene = layout(doc, opts);
       svg = renderSVG(scene, src);
-    } finally { wideMarks = false; }
+    } finally { wideMarks = false; keepWords = []; }
     const diagnostics = byLine([...doc.diagnostics, ...scene.diagnostics]);
     const stats = {
       columns: doc.grid.columns.length, rows: doc.grid.rows.length, cells: doc.cells.length, items: doc.items.length,

@@ -41,11 +41,12 @@ rows: Structure purist | Structure neutral | Structure rebel
 - 🥪 BLT | Two slices, a filling. Nobody argues.
 ```
 
-- `columns:` and `rows:` take 2 to 5 labels each, separated by `|` (or commas, `、` or ` / `). Either one alone replaces only that axis.
+- `columns:` and `rows:` take 2 to 5 labels each, separated by `|` (or commas, `、` or `/`). Either one alone replaces only that axis.
+- An axis can have a title before its labels, ending in a colon: `columns: Loyalty to Liu Bei: Die-hard | Wavering | Turncoat`, `横轴：对刘备的忠诚：死忠派 | 摇摆派 | 反骨派`. The columns' title is drawn in grey above their labels, the rows' in the top-left corner above theirs.
 - The labels are drawn along the top and down the left side.
 - A heading names one column label and one row label: `## Ingredient purist, Structure purist` or `## Structure purist Ingredient purist`. If a column and a row share a label, `## True <label>` (or the label alone) names the cell where they meet.
 - When both axes are labelled and every heading only names its column and row, the bands are drawn as plain colour strips.
-- In Chinese: `横轴：` (or `列：`) and `纵轴：` (or `行：`).
+- In Chinese: `横轴：` (or `列：`) and `纵轴：` (or `行：`). Short Chinese row labels stand upright, one character under another.
 
 ## Items
 
@@ -57,8 +58,8 @@ rows: Structure purist | Structure neutral | Structure rebel
 
 - An item is a list item (`- `, `* `, `+ `, `1. ` or `1、`) under a cell: `name | reason | source`.
 - **Name:** drawn large in the cell. An emoji at the start becomes the picture above it. `\n` forces a line break. `**bold**` and `` `code` `` markers around the whole name are removed.
-- **Reason:** drawn under the name, wrapped into even lines; at most six lines (three when a cell has several items), cut with "…" beyond that. The HTML page and `--explain` show it whole.
-- **Source:** a URL, a titled link `[title](https://…)`, or plain text. Shown on the HTML page (linked) and with `--explain`.
+- **Reason:** drawn under the name, wrapped into even lines; at most six lines (three when a cell has several items), cut with "…" beyond that. The HTML page and `--explain` show it whole. `\n` forces a line break. Chinese breaks between words, not inside them: the chart's own names, quotations up to eight characters, chapters (`第五十四回`), numbers and short `（…）` groups stay whole. `check --lines` prints how every reason was broken.
+- **Source:** a URL, a titled link `[title](https://…)`, or plain text. Shown on the HTML page (linked) and with `--explain`; with `sources: on` also in the cell, in grey under the reason (a link shows its title, or its site). For fiction, `sources: on` with the chapter as the source (`| 第五十四回`) puts the chapter in the picture.
 - A line indented by two or more spaces right under an item continues its reason.
 - `|` inside a name or reason: write `\|`, or put it inside a `` `code span` ``. The full-width `｜` also separates.
 - Two or three items may share a cell; they are drawn one under the other with smaller names. More than three is noted by `check`.
@@ -73,13 +74,14 @@ Settings are `key: value` lines anywhere outside an item (full-width `：` works
 | `footnote` | any text, drawn at the bottom left | none |
 | `explain` | `on` / `off`: number the cells and print every reason and source under the chart | `off` |
 | `reasons` | `on` / `off`: draw the reasons in the cells | `on` |
+| `sources` | `on` / `off`: draw each source in the cell, under the reason | `off` |
 | `aspect` | a shape, `3:4`, `4:5`, `1:1`, `9:16`: the chart fills it, with bigger text | natural height |
 | `width` | canvas width in px, 800–2400: everything is drawn larger, for a sharper image | `1280` |
 | `credit` | `off` hides "made with alignment-chart-anything" | `on` |
 | `lang` | `zh` or `en`: the language of the default cell names and the page | detected from the text |
 | `columns`, `rows` | 2–5 labels, see Custom axes | the classic three |
 
-Chinese keys: `主题`, `页脚` / `脚注`, `解释`, `理由`, `署名`, `语言`, `比例`, `宽度`, `横轴` / `列`, `纵轴` / `行`. Off values: `off`, `no`, `false`, `0`, `none`, `hide`, `关`, `否`, `不`, `无`, `隐藏`.
+Chinese keys: `主题`, `页脚` / `脚注`, `解释`, `理由`, `出处` / `来源`, `署名`, `语言`, `比例`, `宽度`, `横轴` / `列`, `纵轴` / `行`. Off values: `off`, `no`, `false`, `0`, `none`, `hide`, `关`, `否`, `不`, `无`, `隐藏`.
 
 ## Comments
 

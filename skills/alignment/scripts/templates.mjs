@@ -6,11 +6,15 @@ export const TEMPLATES = {
     basic: `# The Something Alignment Chart
 > Lawful: what following the rules means here · Chaotic: what breaking them means
 
-// One "## " heading per cell, named by its alignment. Under it: - Name | why it belongs there | source (optional)
+footnote: Sources: … · as of December 2026
+
+// One "## " heading per cell, named by its alignment. Under it: - Name | why it belongs there | source
+// Every fact in a reason should be true; put a link or a citation after the second "|". An emoji at the
+// start of a name becomes the cell's picture: - 📜 First pick | …
 // A colour goes in brackets after a cell's name to override its band: ## Lawful Good [green]
 
 ## Lawful Good
-- First pick | Follows the rules, and the rules are good.
+- First pick | Follows the rules, and the rules are good. | https://example.com/source
 
 ## Neutral Good
 - Second pick | Does good, rules or no rules.
@@ -94,11 +98,14 @@ rows: Saves a lot | Saves a little
     basic: `# 某某阵营九宫格
 > 守序：这里“守规矩”指什么 · 混乱：这里“不按套路”指什么
 
-// 每格一个“## ”标题，写阵营名。下面一行：- 名字 | 为什么在这一格 | 出处（可选）
+页脚：出处：…… · 截至 2026 年 12 月
+
+// 每格一个“## ”标题，写阵营名。下面一行：- 名字 | 为什么在这一格 | 出处
+// 理由里的事实要属实，出处写在第二个“|”后面（链接、书名、第几回都行）。名字开头放一个 emoji，就成了这一格的图：- 📜 第一个 | ……
 // 想换某一格的颜色，在标题后加方括号：## 守序善良 [green]
 
 ## 守序善良
-- 第一个 | 守规矩，规矩也是好的。
+- 第一个 | 守规矩，规矩也是好的。 | 出处
 
 ## 中立善良
 - 第二个 | 做好事，不管规矩。

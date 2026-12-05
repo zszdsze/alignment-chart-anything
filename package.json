@@ -1,6 +1,6 @@
 {
   "name": "alignment-chart-anything",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn anything into an alignment chart. An agent skill and a zero-dependency renderer for alignment charts (Lawful Good to Chaotic Evil, 阵营九宫格, or any two axes) with a reason in every cell (SVG, interactive HTML where readers swap cells, PNG).",
   "type": "module",
   "bin": {
