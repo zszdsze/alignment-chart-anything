@@ -31,6 +31,8 @@ jobs:
           cp assets/social-preview.png _site/social-preview.png
           # every example as its own page: click a cell for its reason, drag cells to swap them and share
           for f in examples/*.align; do node skills/alignment/scripts/alignment.mjs render "$f" -o "_site/examples/$(basename "$f" .align).html"; done
+          # share tags: a card for each example page, so a pasted link shows the chart
+          node scripts/share-meta.mjs _site https://zszdsze.github.io/alignment-chart-anything/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
