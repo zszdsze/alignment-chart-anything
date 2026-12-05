@@ -1,0 +1,50 @@
+{
+  "name": "alignment-chart-anything",
+  "version": "0.1.0",
+  "description": "Turn anything into an alignment chart. An agent skill and a zero-dependency renderer for alignment charts (Lawful Good to Chaotic Evil, 阵营九宫格, or any two axes) with a reason in every cell (SVG, interactive HTML where readers swap cells, PNG).",
+  "type": "module",
+  "bin": {
+    "alignment-chart-anything": "skills/alignment/scripts/alignment.mjs",
+    "alignment": "skills/alignment/scripts/alignment.mjs"
+  },
+  "exports": {
+    ".": "./skills/alignment/scripts/alignment-core.mjs",
+    "./templates": "./skills/alignment/scripts/templates.mjs"
+  },
+  "files": [
+    "skills/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/alignment.test.mjs",
+    "examples": "node scripts/build-examples.mjs",
+    "check": "node scripts/build-examples.mjs --check"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "claude-skills",
+    "codex",
+    "alignment-chart",
+    "alignment-chart-maker",
+    "dnd",
+    "meme",
+    "infographic",
+    "visualization",
+    "svg",
+    "llm"
+  ],
+  "author": "zszdsze (https://github.com/zszdsze)",
+  "homepage": "https://github.com/zszdsze/alignment-chart-anything",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zszdsze/alignment-chart-anything.git"
+  },
+  "bugs": "https://github.com/zszdsze/alignment-chart-anything/issues",
+  "license": "MIT"
+}

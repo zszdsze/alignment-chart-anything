@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="alignment" viewBox="0 0 1280 1044" width="1280" height="1044" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif' data-caret="#15171C">
+<metadata id="alignment-source" data-generator="alignment-chart-anything 0.1.0"><![CDATA[# The Claude Code Alignment Chart
+> Lawful: does exactly what it is configured to do · Chaotic: finds its own way · as of December 2026
+
+footnote: Facts checked against code.claude.com/docs in December 2026 · not an official Anthropic chart · drag one cell onto another if you disagree
+
+## Lawful Good
+- 📋 CLAUDE.md | Writes the house rules down, and Claude reads them at the start of every session. | [Memory docs](https://code.claude.com/docs/en/memory)
+
+## Neutral Good
+- 🧑‍🤝‍🧑 Subagents | Takes the messy side job in its own context and brings back only a summary. | [Subagents docs](https://code.claude.com/docs/en/sub-agents)
+
+## Chaotic Good
+- 🚀 Auto mode | Stops asking permission and gets on with it, with a classifier model watching instead of you. | [Permission modes](https://code.claude.com/docs/en/permission-modes#eliminate-permission-prompts-with-auto-mode)
+
+## Lawful Neutral
+- 🪝 Hooks | Runs exactly the command you configured, every single time, no judgment involved. | [Hooks guide](https://code.claude.com/docs/en/hooks-guide)
+
+## True Neutral
+- 🗜️ Auto-compact | When the context fills up, it summarizes the old history and carries on. Nothing personal. | [Context window and auto-compaction](https://code.claude.com/docs/en/model-config#context-window-and-auto-compaction)
+
+## Chaotic Neutral
+- 🌪️ Dynamic workflows | Writes its own script and sets a crowd of subagents loose on your repo. | [Workflows docs](https://code.claude.com/docs/en/workflows)
+
+## Lawful Evil
+- 🏢 Managed settings | Your organization's rules, and nothing in your own settings can override them. | [Settings precedence](https://code.claude.com/docs/en/settings#settings-precedence)
+
+## Neutral Evil
+- ⚡ Fast mode | Up to 2.5x faster answers, at a higher price per token. Strictly business. | [Fast mode docs](https://code.claude.com/docs/en/fast-mode)
+
+## Chaotic Evil
+- 💀 --dangerously-skip-permissions | Skips every permission check, and warns you in its own name. | [Permission modes](https://code.claude.com/docs/en/permission-modes)
+]]></metadata>
+<rect x="0" y="0" width="1280" height="1044" fill="#FFFFFF"/>
+<text x="40" y="81.4" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif' font-size="46" font-weight="800" fill="#15171C" letter-spacing="-0.4">The Claude Code Alignment Chart</text>
+<text x="40" y="118.5" font-size="19" fill="#5D6370">Lawful: does exactly what it is configured to do · Chaotic: finds its own way · as of December 2026</text>
+<g class="cell filled" data-p="0" data-x="40" data-y="148.5" data-w="390.7" data-h="265.5"><title>📋 CLAUDE.md: Writes the house rules down, and Claude reads them at the start of every session.</title>
+<rect class="bg" x="40" y="148.5" width="390.7" height="265.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M40 191.5V160.5Q40 148.5 52 148.5H418.7Q430.7 148.5 430.7 160.5V191.5Z" fill="#6997F1"/>
+<text x="235.3" y="176.8" font-size="19.5" font-weight="800" text-anchor="middle" fill="#15171C" letter-spacing="1.2">LAWFUL GOOD</text>
+<g class="body" data-p="0">
+<text x="235.3" y="268.4" font-size="46" text-anchor="middle">📋</text>
+<text x="235.3" y="313.6" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">CLAUDE.md</text>
+<text x="235.3" y="346.4" font-size="16" text-anchor="middle" fill="#3A3F4A">Writes the house rules down, and Claude</text>
+<text x="235.3" y="369.1" font-size="16" text-anchor="middle" fill="#3A3F4A">reads them at the start of every session.</text>
+</g></g>
+<g class="cell filled" data-p="1" data-x="444.7" data-y="148.5" data-w="390.7" data-h="265.5"><title>🧑‍🤝‍🧑 Subagents: Takes the messy side job in its own context and brings back only a summary.</title>
+<rect class="bg" x="444.7" y="148.5" width="390.7" height="265.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M444.7 191.5V160.5Q444.7 148.5 456.7 148.5H823.3Q835.3 148.5 835.3 160.5V191.5Z" fill="#AE80D6"/>
+<text x="640" y="176.8" font-size="19.5" font-weight="800" text-anchor="middle" fill="#15171C" letter-spacing="1.2">NEUTRAL GOOD</text>
+<g class="body" data-p="1">
+<text x="640" y="268.4" font-size="46" text-anchor="middle">🧑‍🤝‍🧑</text>
+<text x="640" y="313.6" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Subagents</text>
+<text x="640" y="346.4" font-size="16" text-anchor="middle" fill="#3A3F4A">Takes the messy side job in its own</text>
+<text x="640" y="369.1" font-size="16" text-anchor="middle" fill="#3A3F4A">context and brings back only a summary.</text>
+</g></g>
+<g class="cell filled" data-p="2" data-x="849.3" data-y="148.5" data-w="390.7" data-h="265.5"><title>🚀 Auto mode: Stops asking permission and gets on with it, with a classifier model watching instead of you.</title>
+<rect class="bg" x="849.3" y="148.5" width="390.7" height="265.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M849.3 191.5V160.5Q849.3 148.5 861.3 148.5H1228Q1240 148.5 1240 160.5V191.5Z" fill="#EC7B7F"/>
+<text x="1044.7" y="176.8" font-size="19.5" font-weight="800" text-anchor="middle" fill="#15171C" letter-spacing="1.2">CHAOTIC GOOD</text>
+<g class="body" data-p="2">
+<text x="1044.7" y="268.4" font-size="46" text-anchor="middle">🚀</text>
+<text x="1044.7" y="313.6" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Auto mode</text>
+<text x="1044.7" y="346.4" font-size="16" text-anchor="middle" fill="#3A3F4A">Stops asking permission and gets on with it,</text>
+<text x="1044.7" y="369.1" font-size="16" text-anchor="middle" fill="#3A3F4A">with a classifier model watching instead of you.</text>
+</g></g>
+<g class="cell filled" data-p="3" data-x="40" data-y="428" data-w="390.7" data-h="265.5"><title>🪝 Hooks: Runs exactly the command you configured, every single time, no judgment involved.</title>
+<rect class="bg" x="40" y="428" width="390.7" height="265.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M40 471V440Q40 428 52 428H418.7Q430.7 428 430.7 440V471Z" fill="#2F6FEB"/>
+<text x="235.3" y="456.3" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">LAWFUL NEUTRAL</text>
+<g class="body" data-p="3">
+<text x="235.3" y="548" font-size="46" text-anchor="middle">🪝</text>
+<text x="235.3" y="593.2" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Hooks</text>
+<text x="235.3" y="625.9" font-size="16" text-anchor="middle" fill="#3A3F4A">Runs exactly the command you configured,</text>
+<text x="235.3" y="648.6" font-size="16" text-anchor="middle" fill="#3A3F4A">every single time, no judgment involved.</text>
+</g></g>
+<g class="cell filled" data-p="4" data-x="444.7" data-y="428" data-w="390.7" data-h="265.5"><title>🗜️ Auto-compact: When the context fills up, it summarizes the old history and carries on. Nothing personal.</title>
+<rect class="bg" x="444.7" y="428" width="390.7" height="265.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M444.7 471V440Q444.7 428 456.7 428H823.3Q835.3 428 835.3 440V471Z" fill="#8E4EC6"/>
+<text x="640" y="456.3" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">TRUE NEUTRAL</text>
+<g class="body" data-p="4">
+<text x="640" y="548" font-size="46" text-anchor="middle">🗜️</text>
+<text x="640" y="593.2" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Auto-compact</text>
+<text x="640" y="625.9" font-size="16" text-anchor="middle" fill="#3A3F4A">When the context fills up, it summarizes the</text>
+<text x="640" y="648.6" font-size="16" text-anchor="middle" fill="#3A3F4A">old history and carries on. Nothing personal.</text>
+</g></g>
+<g class="cell filled" data-p="5" data-x="849.3" data-y="428" data-w="390.7" data-h="265.5"><title>🌪️ Dynamic workflows: Writes its own script and sets a crowd of subagents loose on your repo.</title>
+<rect class="bg" x="849.3" y="428" width="390.7" height="265.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M849.3 471V440Q849.3 428 861.3 428H1228Q1240 428 1240 440V471Z" fill="#E5484D"/>
+<text x="1044.7" y="456.3" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">CHAOTIC NEUTRAL</text>
+<g class="body" data-p="5">
+<text x="1044.7" y="548" font-size="46" text-anchor="middle">🌪️</text>
+<text x="1044.7" y="593.2" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Dynamic workflows</text>
+<text x="1044.7" y="625.9" font-size="16" text-anchor="middle" fill="#3A3F4A">Writes its own script and sets a crowd</text>
+<text x="1044.7" y="648.6" font-size="16" text-anchor="middle" fill="#3A3F4A">of subagents loose on your repo.</text>
+</g></g>
+<g class="cell filled" data-p="6" data-x="40" data-y="707.5" data-w="390.7" data-h="265.5"><title>🏢 Managed settings: Your organization's rules, and nothing in your own settings can override them.</title>
+<rect class="bg" x="40" y="707.5" width="390.7" height="265.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M40 750.6V719.5Q40 707.5 52 707.5H418.7Q430.7 707.5 430.7 719.5V750.6Z" fill="#1B4088"/>
+<text x="235.3" y="735.9" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">LAWFUL EVIL</text>
+<g class="body" data-p="6">
+<text x="235.3" y="827.5" font-size="46" text-anchor="middle">🏢</text>
+<text x="235.3" y="872.7" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Managed settings</text>
+<text x="235.3" y="905.4" font-size="16" text-anchor="middle" fill="#3A3F4A">Your organization's rules, and nothing</text>
+<text x="235.3" y="928.1" font-size="16" text-anchor="middle" fill="#3A3F4A">in your own settings can override them.</text>
+</g></g>
+<g class="cell filled" data-p="7" data-x="444.7" data-y="707.5" data-w="390.7" data-h="265.5"><title>⚡ Fast mode: Up to 2.5x faster answers, at a higher price per token. Strictly business.</title>
+<rect class="bg" x="444.7" y="707.5" width="390.7" height="265.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M444.7 750.6V719.5Q444.7 707.5 456.7 707.5H823.3Q835.3 707.5 835.3 719.5V750.6Z" fill="#522D73"/>
+<text x="640" y="735.9" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">NEUTRAL EVIL</text>
+<g class="body" data-p="7">
+<text x="640" y="827.5" font-size="46" text-anchor="middle">⚡</text>
+<text x="640" y="872.7" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Fast mode</text>
+<text x="640" y="905.4" font-size="16" text-anchor="middle" fill="#3A3F4A">Up to 2.5x faster answers, at a higher</text>
+<text x="640" y="928.1" font-size="16" text-anchor="middle" fill="#3A3F4A">price per token. Strictly business.</text>
+</g></g>
+<g class="cell filled" data-p="8" data-x="849.3" data-y="707.5" data-w="390.7" data-h="265.5"><title>💀 --dangerously-skip-permissions: Skips every permission check, and warns you in its own name.</title>
+<rect class="bg" x="849.3" y="707.5" width="390.7" height="265.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M849.3 750.6V719.5Q849.3 707.5 861.3 707.5H1228Q1240 707.5 1240 719.5V750.6Z" fill="#852A2D"/>
+<text x="1044.7" y="735.9" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">CHAOTIC EVIL</text>
+<g class="body" data-p="8">
+<text x="1044.7" y="808.1" font-size="46" text-anchor="middle">💀</text>
+<text x="1044.7" y="853.3" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">--dangerously-</text>
+<text x="1044.7" y="892.1" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">skip-permissions</text>
+<text x="1044.7" y="924.8" font-size="16" text-anchor="middle" fill="#3A3F4A">Skips every permission check,</text>
+<text x="1044.7" y="947.5" font-size="16" text-anchor="middle" fill="#3A3F4A">and warns you in its own name.</text>
+</g></g>
+<text x="40" y="1008" font-size="13" fill="#5D6370">Facts checked against code.claude.com/docs in December 2026 · not an official Anthropic chart · drag one cell onto another if you disagree</text>
+<text x="1240" y="1008" font-size="13" fill="#5D6370" text-anchor="end">made with alignment-chart-anything</text>
+</svg>

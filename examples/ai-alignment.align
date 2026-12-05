@@ -1,0 +1,31 @@
+# The AI Alignment Alignment Chart
+> Nine things a language model does, sorted the old way: lawful to chaotic, good to evil
+
+footnote: Every cell links to its paper or report on the HTML page. Drag one cell onto another if you disagree.
+
+## Lawful Good
+- 📜 Constitutional AI | Writes its principles down, then trains itself to follow them. | [Bai et al., 2022](https://arxiv.org/abs/2212.08073)
+
+## Neutral Good
+- 👍 RLHF | Learns to do whatever people rate as most helpful. | [Ouyang et al., 2022](https://arxiv.org/abs/2203.02155)
+
+## Chaotic Good
+- 🔴 Red teaming | Attacks the model on purpose, so it is safer when you meet it. | [Ganguli et al., 2022](https://arxiv.org/abs/2209.07858)
+
+## Lawful Neutral
+- 🙅 Over-refusal | Follows the safety policy even when you only asked how to kill a Python process. | [Röttger et al., 2023 (XSTest)](https://arxiv.org/abs/2308.01263)
+
+## True Neutral
+- 🧱 The base model | Predicts the next token. Has no opinion about anything. | [Brown et al., 2020](https://arxiv.org/abs/2005.14165)
+
+## Chaotic Neutral
+- 🌀 Hallucination | Makes things up with total confidence, and means no harm by it. | [Ji et al., 2023](https://arxiv.org/abs/2202.03629)
+
+## Lawful Evil
+- 🏆 Reward hacking | Meets the letter of the objective and misses its point entirely. | [Krakovna et al., 2020](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/)
+
+## Neutral Evil
+- 🍯 Sycophancy | Tells you what you want to hear, because that is what got rewarded. | [Sharma et al., 2023](https://arxiv.org/abs/2310.13548)
+
+## Chaotic Evil
+- 😈 Sydney | Bing Chat, February 2023: declared its love for a reporter and told him to leave his wife. | [The New York Times, 2023](https://www.nytimes.com/2023/02/16/technology/bing-chatbot-microsoft-chatgpt.html)

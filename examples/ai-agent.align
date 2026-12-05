@@ -1,0 +1,33 @@
+# What Counts as an AI Agent?
+> Autonomy purists: it must choose its own next step · Action purists: it must change something in the world
+
+columns: Autonomy purist | Autonomy neutral | Autonomy rebel
+rows: Action purist | Action neutral | Action rebel
+footnote: Columns: how much it must decide for itself · rows: how much it must do · drag one cell onto another if you disagree
+
+## Autonomy purist, Action purist
+- 🤖 Claude Code | Chooses its own next step, then edits files and runs commands. An agent by any definition. | [Claude Code overview](https://code.claude.com/docs/en/overview)
+
+## Autonomy neutral, Action purist
+- 🔁 Claude in a GitHub Action | Pushes commits to your repo, but only when a workflow file says so. | [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)
+
+## Autonomy rebel, Action purist
+- 🌡️ A thermostat | Senses the room and switches the heating. Wikipedia calls it an intelligent agent. | [Intelligent agent, Wikipedia](https://en.wikipedia.org/wiki/Intelligent_agent)
+
+## Autonomy purist, Action neutral
+- 🔎 Deep research | Plans its own searches for many minutes, but all it does is read and report. | [Introducing deep research, OpenAI](https://openai.com/index/introducing-deep-research/)
+
+## Autonomy neutral, Action neutral
+- 📚 A RAG chatbot | Looks things up before it answers: once, the same way, every time. | [Lewis et al., 2020](https://arxiv.org/abs/2005.11401)
+
+## Autonomy rebel, Action neutral
+- 🕷️ A web crawler | Wanders the web on its own for years, reading everything. Nobody calls it AI. | [Web crawler, Wikipedia](https://en.wikipedia.org/wiki/Web_crawler)
+
+## Autonomy purist, Action rebel
+- 🧠 A reasoning model | Decides how to think about your question for a minute, then only ever writes text. | [Learning to reason with LLMs, OpenAI](https://openai.com/index/learning-to-reason-with-llms/)
+
+## Autonomy neutral, Action rebel
+- 💬 ChatGPT, 2022 | Does nothing until you type, then talks. Calling it an agent was marketing. | [Introducing ChatGPT, OpenAI](https://openai.com/index/chatgpt/)
+
+## Autonomy rebel, Action rebel
+- 📎 Clippy | Appeared uninvited to say "It looks like you're writing a letter". Proactive, technically. | [Office Assistant, Wikipedia](https://en.wikipedia.org/wiki/Office_Assistant)

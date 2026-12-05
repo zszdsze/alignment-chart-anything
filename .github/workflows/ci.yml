@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Unit tests
+        run: node --test test/alignment.test.mjs
+      - name: Every example renders with zero warnings
+        run: node scripts/build-examples.mjs --check
+      - name: CLI smoke test
+        run: |
+          for kind in basic custom matrix; do
+            node skills/alignment/scripts/alignment.mjs new $kind > /tmp/$kind.align
+            node skills/alignment/scripts/alignment.mjs check /tmp/$kind.align --strict
+            node skills/alignment/scripts/alignment.mjs new $kind --lang zh | node skills/alignment/scripts/alignment.mjs check - --strict
+          done
+          node skills/alignment/scripts/alignment.mjs render /tmp/custom.align -o /tmp/custom.svg
+          node skills/alignment/scripts/alignment.mjs render /tmp/custom.align -o /tmp/custom.html
+          test -s /tmp/custom.svg && test -s /tmp/custom.html
+      - name: The HTML page runs in a browser, and a dragged cell swaps
+        if: matrix.node == 22
+        run: node scripts/check-page.mjs examples/claude-code.align

@@ -1,0 +1,14 @@
+{
+  "name": "alignment-chart-anything",
+  "description": "Turn anything into an alignment chart: Lawful Good to Chaotic Evil (or 阵营九宫格, or your own axes), a reason in every cell, and cells readers can swap.",
+  "owner": { "name": "zszdsze", "url": "https://github.com/zszdsze" },
+  "plugins": [
+    {
+      "name": "alignment",
+      "source": "./",
+      "description": "Turn anything into an alignment chart. The agent researches the topic, places the best fit in every cell with a reason and a source, and writes a short .align file; a bundled zero-dependency renderer draws SVG, interactive HTML (drag one cell onto another to swap them, share your chart as a link) and PNG.",
+      "version": "0.1.0",
+      "category": "visualization"
+    }
+  ]
+}

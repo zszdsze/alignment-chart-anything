@@ -1,0 +1,31 @@
+# The Claude Code Alignment Chart
+> Lawful: does exactly what it is configured to do · Chaotic: finds its own way · as of December 2026
+
+footnote: Facts checked against code.claude.com/docs in December 2026 · not an official Anthropic chart · drag one cell onto another if you disagree
+
+## Lawful Good
+- 📋 CLAUDE.md | Writes the house rules down, and Claude reads them at the start of every session. | [Memory docs](https://code.claude.com/docs/en/memory)
+
+## Neutral Good
+- 🧑‍🤝‍🧑 Subagents | Takes the messy side job in its own context and brings back only a summary. | [Subagents docs](https://code.claude.com/docs/en/sub-agents)
+
+## Chaotic Good
+- 🚀 Auto mode | Stops asking permission and gets on with it, with a classifier model watching instead of you. | [Permission modes](https://code.claude.com/docs/en/permission-modes#eliminate-permission-prompts-with-auto-mode)
+
+## Lawful Neutral
+- 🪝 Hooks | Runs exactly the command you configured, every single time, no judgment involved. | [Hooks guide](https://code.claude.com/docs/en/hooks-guide)
+
+## True Neutral
+- 🗜️ Auto-compact | When the context fills up, it summarizes the old history and carries on. Nothing personal. | [Context window and auto-compaction](https://code.claude.com/docs/en/model-config#context-window-and-auto-compaction)
+
+## Chaotic Neutral
+- 🌪️ Dynamic workflows | Writes its own script and sets a crowd of subagents loose on your repo. | [Workflows docs](https://code.claude.com/docs/en/workflows)
+
+## Lawful Evil
+- 🏢 Managed settings | Your organization's rules, and nothing in your own settings can override them. | [Settings precedence](https://code.claude.com/docs/en/settings#settings-precedence)
+
+## Neutral Evil
+- ⚡ Fast mode | Up to 2.5x faster answers, at a higher price per token. Strictly business. | [Fast mode docs](https://code.claude.com/docs/en/fast-mode)
+
+## Chaotic Evil
+- 💀 --dangerously-skip-permissions | Skips every permission check, and warns you in its own name. | [Permission modes](https://code.claude.com/docs/en/permission-modes)

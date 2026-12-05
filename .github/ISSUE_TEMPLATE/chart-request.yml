@@ -1,0 +1,23 @@
+name: Request an alignment chart
+description: Suggest a topic for the gallery. Good ones get made and added to the examples.
+title: "[Chart] "
+labels: ["chart request"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: What should be sorted, and what do the axes mean for it?
+      placeholder: Git commands, lawful = by the book, chaotic = rewrites history
+    validations:
+      required: true
+  - type: textarea
+    id: items
+    attributes:
+      label: Picks and opinions (optional)
+      description: Things that must be on it, and which cell you would put them in. Sources welcome.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [English, 中文, Other]

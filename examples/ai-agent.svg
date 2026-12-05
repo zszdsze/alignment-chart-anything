@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="alignment" viewBox="0 0 1280 983" width="1280" height="983" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif' data-caret="#15171C">
+<metadata id="alignment-source" data-generator="alignment-chart-anything 0.1.0"><![CDATA[# What Counts as an AI Agent?
+> Autonomy purists: it must choose its own next step · Action purists: it must change something in the world
+
+columns: Autonomy purist | Autonomy neutral | Autonomy rebel
+rows: Action purist | Action neutral | Action rebel
+footnote: Columns: how much it must decide for itself · rows: how much it must do · drag one cell onto another if you disagree
+
+## Autonomy purist, Action purist
+- 🤖 Claude Code | Chooses its own next step, then edits files and runs commands. An agent by any definition. | [Claude Code overview](https://code.claude.com/docs/en/overview)
+
+## Autonomy neutral, Action purist
+- 🔁 Claude in a GitHub Action | Pushes commits to your repo, but only when a workflow file says so. | [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)
+
+## Autonomy rebel, Action purist
+- 🌡️ A thermostat | Senses the room and switches the heating. Wikipedia calls it an intelligent agent. | [Intelligent agent, Wikipedia](https://en.wikipedia.org/wiki/Intelligent_agent)
+
+## Autonomy purist, Action neutral
+- 🔎 Deep research | Plans its own searches for many minutes, but all it does is read and report. | [Introducing deep research, OpenAI](https://openai.com/index/introducing-deep-research/)
+
+## Autonomy neutral, Action neutral
+- 📚 A RAG chatbot | Looks things up before it answers: once, the same way, every time. | [Lewis et al., 2020](https://arxiv.org/abs/2005.11401)
+
+## Autonomy rebel, Action neutral
+- 🕷️ A web crawler | Wanders the web on its own for years, reading everything. Nobody calls it AI. | [Web crawler, Wikipedia](https://en.wikipedia.org/wiki/Web_crawler)
+
+## Autonomy purist, Action rebel
+- 🧠 A reasoning model | Decides how to think about your question for a minute, then only ever writes text. | [Learning to reason with LLMs, OpenAI](https://openai.com/index/learning-to-reason-with-llms/)
+
+## Autonomy neutral, Action rebel
+- 💬 ChatGPT, 2022 | Does nothing until you type, then talks. Calling it an agent was marketing. | [Introducing ChatGPT, OpenAI](https://openai.com/index/chatgpt/)
+
+## Autonomy rebel, Action rebel
+- 📎 Clippy | Appeared uninvited to say "It looks like you're writing a letter". Proactive, technically. | [Office Assistant, Wikipedia](https://en.wikipedia.org/wiki/Office_Assistant)
+]]></metadata>
+<rect x="0" y="0" width="1280" height="983" fill="#FFFFFF"/>
+<text x="40" y="81.4" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif' font-size="46" font-weight="800" fill="#15171C" letter-spacing="-0.4">What Counts as an AI Agent?</text>
+<text x="40" y="118.5" font-size="19" fill="#5D6370">Autonomy purists: it must choose its own next step · Action purists: it must change something in the world</text>
+<text x="288.7" y="167.5" font-size="20" font-weight="800" text-anchor="middle" fill="#15171C">Autonomy purist</text>
+<text x="672" y="167.5" font-size="20" font-weight="800" text-anchor="middle" fill="#15171C">Autonomy neutral</text>
+<text x="1055.3" y="167.5" font-size="20" font-weight="800" text-anchor="middle" fill="#15171C">Autonomy rebel</text>
+<text transform="translate(71 302.7) rotate(-90)" font-size="20" font-weight="800" text-anchor="middle" fill="#15171C">Action purist</text>
+<text transform="translate(71 549.2) rotate(-90)" font-size="20" font-weight="800" text-anchor="middle" fill="#15171C">Action neutral</text>
+<text transform="translate(71 795.7) rotate(-90)" font-size="20" font-weight="800" text-anchor="middle" fill="#15171C">Action rebel</text>
+<g class="cell filled" data-p="0" data-x="104" data-y="186.5" data-w="369.3" data-h="232.5"><title>🤖 Claude Code: Chooses its own next step, then edits files and runs commands. An agent by any definition.</title>
+<rect class="bg" x="104" y="186.5" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M104 196.5V198.5Q104 186.5 116 186.5H461.3Q473.3 186.5 473.3 198.5V196.5Z" fill="#6997F1"/>
+<g class="body" data-p="0">
+<text x="288.7" y="262" font-size="46" text-anchor="middle">🤖</text>
+<text x="288.7" y="307.2" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Claude Code</text>
+<text x="288.7" y="339.9" font-size="16" text-anchor="middle" fill="#3A3F4A">Chooses its own next step, then</text>
+<text x="288.7" y="362.7" font-size="16" text-anchor="middle" fill="#3A3F4A">edits files and runs commands.</text>
+<text x="288.7" y="385.4" font-size="16" text-anchor="middle" fill="#3A3F4A">An agent by any definition.</text>
+</g></g>
+<g class="cell filled" data-p="1" data-x="487.3" data-y="186.5" data-w="369.3" data-h="232.5"><title>🔁 Claude in a GitHub Action: Pushes commits to your repo, but only when a workflow file says so.</title>
+<rect class="bg" x="487.3" y="186.5" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M487.3 196.5V198.5Q487.3 186.5 499.3 186.5H844.7Q856.7 186.5 856.7 198.5V196.5Z" fill="#AE80D6"/>
+<g class="body" data-p="1">
+<text x="672" y="254" font-size="46" text-anchor="middle">🔁</text>
+<text x="672" y="299.2" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Claude in a</text>
+<text x="672" y="338" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">GitHub Action</text>
+<text x="672" y="370.7" font-size="16" text-anchor="middle" fill="#3A3F4A">Pushes commits to your repo, but</text>
+<text x="672" y="393.4" font-size="16" text-anchor="middle" fill="#3A3F4A">only when a workflow file says so.</text>
+</g></g>
+<g class="cell filled" data-p="2" data-x="870.7" data-y="186.5" data-w="369.3" data-h="232.5"><title>🌡️ A thermostat: Senses the room and switches the heating. Wikipedia calls it an intelligent agent.</title>
+<rect class="bg" x="870.7" y="186.5" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M870.7 196.5V198.5Q870.7 186.5 882.7 186.5H1228Q1240 186.5 1240 198.5V196.5Z" fill="#EC7B7F"/>
+<g class="body" data-p="2">
+<text x="1055.3" y="273.4" font-size="46" text-anchor="middle">🌡️</text>
+<text x="1055.3" y="318.6" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">A thermostat</text>
+<text x="1055.3" y="351.3" font-size="16" text-anchor="middle" fill="#3A3F4A">Senses the room and switches the heating.</text>
+<text x="1055.3" y="374" font-size="16" text-anchor="middle" fill="#3A3F4A">Wikipedia calls it an intelligent agent.</text>
+</g></g>
+<g class="cell filled" data-p="3" data-x="104" data-y="432.9" data-w="369.3" data-h="232.5"><title>🔎 Deep research: Plans its own searches for many minutes, but all it does is read and report.</title>
+<rect class="bg" x="104" y="432.9" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M104 442.9V444.9Q104 432.9 116 432.9H461.3Q473.3 432.9 473.3 444.9V442.9Z" fill="#2F6FEB"/>
+<g class="body" data-p="3">
+<text x="288.7" y="519.9" font-size="46" text-anchor="middle">🔎</text>
+<text x="288.7" y="565.1" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Deep research</text>
+<text x="288.7" y="597.8" font-size="16" text-anchor="middle" fill="#3A3F4A">Plans its own searches for many</text>
+<text x="288.7" y="620.5" font-size="16" text-anchor="middle" fill="#3A3F4A">minutes, but all it does is read and report.</text>
+</g></g>
+<g class="cell filled" data-p="4" data-x="487.3" data-y="432.9" data-w="369.3" data-h="232.5"><title>📚 A RAG chatbot: Looks things up before it answers: once, the same way, every time.</title>
+<rect class="bg" x="487.3" y="432.9" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M487.3 442.9V444.9Q487.3 432.9 499.3 432.9H844.7Q856.7 432.9 856.7 444.9V442.9Z" fill="#8E4EC6"/>
+<g class="body" data-p="4">
+<text x="672" y="519.9" font-size="46" text-anchor="middle">📚</text>
+<text x="672" y="565.1" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">A RAG chatbot</text>
+<text x="672" y="597.8" font-size="16" text-anchor="middle" fill="#3A3F4A">Looks things up before it answers:</text>
+<text x="672" y="620.5" font-size="16" text-anchor="middle" fill="#3A3F4A">once, the same way, every time.</text>
+</g></g>
+<g class="cell filled" data-p="5" data-x="870.7" data-y="432.9" data-w="369.3" data-h="232.5"><title>🕷️ A web crawler: Wanders the web on its own for years, reading everything. Nobody calls it AI.</title>
+<rect class="bg" x="870.7" y="432.9" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M870.7 442.9V444.9Q870.7 432.9 882.7 432.9H1228Q1240 432.9 1240 444.9V442.9Z" fill="#E5484D"/>
+<g class="body" data-p="5">
+<text x="1055.3" y="519.9" font-size="46" text-anchor="middle">🕷️</text>
+<text x="1055.3" y="565.1" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">A web crawler</text>
+<text x="1055.3" y="597.8" font-size="16" text-anchor="middle" fill="#3A3F4A">Wanders the web on its own for years,</text>
+<text x="1055.3" y="620.5" font-size="16" text-anchor="middle" fill="#3A3F4A">reading everything. Nobody calls it AI.</text>
+</g></g>
+<g class="cell filled" data-p="6" data-x="104" data-y="679.4" data-w="369.3" data-h="232.5"><title>🧠 A reasoning model: Decides how to think about your question for a minute, then only ever writes text.</title>
+<rect class="bg" x="104" y="679.4" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M104 689.4V691.4Q104 679.4 116 679.4H461.3Q473.3 679.4 473.3 691.4V689.4Z" fill="#1B4088"/>
+<g class="body" data-p="6">
+<text x="288.7" y="766.3" font-size="46" text-anchor="middle">🧠</text>
+<text x="288.7" y="811.6" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">A reasoning model</text>
+<text x="288.7" y="844.3" font-size="16" text-anchor="middle" fill="#3A3F4A">Decides how to think about your question</text>
+<text x="288.7" y="867" font-size="16" text-anchor="middle" fill="#3A3F4A">for a minute, then only ever writes text.</text>
+</g></g>
+<g class="cell filled" data-p="7" data-x="487.3" data-y="679.4" data-w="369.3" data-h="232.5"><title>💬 ChatGPT, 2022: Does nothing until you type, then talks. Calling it an agent was marketing.</title>
+<rect class="bg" x="487.3" y="679.4" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M487.3 689.4V691.4Q487.3 679.4 499.3 679.4H844.7Q856.7 679.4 856.7 691.4V689.4Z" fill="#522D73"/>
+<g class="body" data-p="7">
+<text x="672" y="766.3" font-size="46" text-anchor="middle">💬</text>
+<text x="672" y="811.6" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">ChatGPT, 2022</text>
+<text x="672" y="844.3" font-size="16" text-anchor="middle" fill="#3A3F4A">Does nothing until you type, then talks.</text>
+<text x="672" y="867" font-size="16" text-anchor="middle" fill="#3A3F4A">Calling it an agent was marketing.</text>
+</g></g>
+<g class="cell filled" data-p="8" data-x="870.7" data-y="679.4" data-w="369.3" data-h="232.5"><title>📎 Clippy: Appeared uninvited to say &quot;It looks like you're writing a letter&quot;. Proactive, technically.</title>
+<rect class="bg" x="870.7" y="679.4" width="369.3" height="232.5" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M870.7 689.4V691.4Q870.7 679.4 882.7 679.4H1228Q1240 679.4 1240 691.4V689.4Z" fill="#852A2D"/>
+<g class="body" data-p="8">
+<text x="1055.3" y="755" font-size="46" text-anchor="middle">📎</text>
+<text x="1055.3" y="800.2" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Clippy</text>
+<text x="1055.3" y="832.9" font-size="16" text-anchor="middle" fill="#3A3F4A">Appeared uninvited to say &quot;It</text>
+<text x="1055.3" y="855.6" font-size="16" text-anchor="middle" fill="#3A3F4A">looks like you're writing a</text>
+<text x="1055.3" y="878.4" font-size="16" text-anchor="middle" fill="#3A3F4A">letter&quot;. Proactive, technically.</text>
+</g></g>
+<text x="40" y="946.9" font-size="13" fill="#5D6370">Columns: how much it must decide for itself · rows: how much it must do · drag one cell onto another if you disagree</text>
+<text x="1240" y="946.9" font-size="13" fill="#5D6370" text-anchor="end">made with alignment-chart-anything</text>
+</svg>

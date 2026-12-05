@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="alignment" viewBox="0 0 1280 928" width="1280" height="928" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif' data-caret="#15171C">
+<metadata id="alignment-source" data-generator="alignment-chart-anything 0.1.0"><![CDATA[# The AI Alignment Alignment Chart
+> Nine things a language model does, sorted the old way: lawful to chaotic, good to evil
+
+footnote: Every cell links to its paper or report on the HTML page. Drag one cell onto another if you disagree.
+
+## Lawful Good
+- 📜 Constitutional AI | Writes its principles down, then trains itself to follow them. | [Bai et al., 2022](https://arxiv.org/abs/2212.08073)
+
+## Neutral Good
+- 👍 RLHF | Learns to do whatever people rate as most helpful. | [Ouyang et al., 2022](https://arxiv.org/abs/2203.02155)
+
+## Chaotic Good
+- 🔴 Red teaming | Attacks the model on purpose, so it is safer when you meet it. | [Ganguli et al., 2022](https://arxiv.org/abs/2209.07858)
+
+## Lawful Neutral
+- 🙅 Over-refusal | Follows the safety policy even when you only asked how to kill a Python process. | [Röttger et al., 2023 (XSTest)](https://arxiv.org/abs/2308.01263)
+
+## True Neutral
+- 🧱 The base model | Predicts the next token. Has no opinion about anything. | [Brown et al., 2020](https://arxiv.org/abs/2005.14165)
+
+## Chaotic Neutral
+- 🌀 Hallucination | Makes things up with total confidence, and means no harm by it. | [Ji et al., 2023](https://arxiv.org/abs/2202.03629)
+
+## Lawful Evil
+- 🏆 Reward hacking | Meets the letter of the objective and misses its point entirely. | [Krakovna et al., 2020](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/)
+
+## Neutral Evil
+- 🍯 Sycophancy | Tells you what you want to hear, because that is what got rewarded. | [Sharma et al., 2023](https://arxiv.org/abs/2310.13548)
+
+## Chaotic Evil
+- 😈 Sydney | Bing Chat, February 2023: declared its love for a reporter and told him to leave his wife. | [The New York Times, 2023](https://www.nytimes.com/2023/02/16/technology/bing-chatbot-microsoft-chatgpt.html)
+]]></metadata>
+<rect x="0" y="0" width="1280" height="928" fill="#FFFFFF"/>
+<text x="40" y="81.4" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif' font-size="46" font-weight="800" fill="#15171C" letter-spacing="-0.4">The AI Alignment Alignment Chart</text>
+<text x="40" y="118.5" font-size="19" fill="#5D6370">Nine things a language model does, sorted the old way: lawful to chaotic, good to evil</text>
+<g class="cell filled" data-p="0" data-x="40" data-y="148.5" data-w="390.7" data-h="226.8"><title>📜 Constitutional AI: Writes its principles down, then trains itself to follow them.</title>
+<rect class="bg" x="40" y="148.5" width="390.7" height="226.8" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M40 191.5V160.5Q40 148.5 52 148.5H418.7Q430.7 148.5 430.7 160.5V191.5Z" fill="#6997F1"/>
+<text x="235.3" y="176.8" font-size="19.5" font-weight="800" text-anchor="middle" fill="#15171C" letter-spacing="1.2">LAWFUL GOOD</text>
+<g class="body" data-p="0">
+<text x="235.3" y="249.1" font-size="46" text-anchor="middle">📜</text>
+<text x="235.3" y="294.3" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Constitutional AI</text>
+<text x="235.3" y="327" font-size="16" text-anchor="middle" fill="#3A3F4A">Writes its principles down, then</text>
+<text x="235.3" y="349.7" font-size="16" text-anchor="middle" fill="#3A3F4A">trains itself to follow them.</text>
+</g></g>
+<g class="cell filled" data-p="1" data-x="444.7" data-y="148.5" data-w="390.7" data-h="226.8"><title>👍 RLHF: Learns to do whatever people rate as most helpful.</title>
+<rect class="bg" x="444.7" y="148.5" width="390.7" height="226.8" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M444.7 191.5V160.5Q444.7 148.5 456.7 148.5H823.3Q835.3 148.5 835.3 160.5V191.5Z" fill="#AE80D6"/>
+<text x="640" y="176.8" font-size="19.5" font-weight="800" text-anchor="middle" fill="#15171C" letter-spacing="1.2">NEUTRAL GOOD</text>
+<g class="body" data-p="1">
+<text x="640" y="249.1" font-size="46" text-anchor="middle">👍</text>
+<text x="640" y="294.3" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">RLHF</text>
+<text x="640" y="327" font-size="16" text-anchor="middle" fill="#3A3F4A">Learns to do whatever</text>
+<text x="640" y="349.7" font-size="16" text-anchor="middle" fill="#3A3F4A">people rate as most helpful.</text>
+</g></g>
+<g class="cell filled" data-p="2" data-x="849.3" data-y="148.5" data-w="390.7" data-h="226.8"><title>🔴 Red teaming: Attacks the model on purpose, so it is safer when you meet it.</title>
+<rect class="bg" x="849.3" y="148.5" width="390.7" height="226.8" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M849.3 191.5V160.5Q849.3 148.5 861.3 148.5H1228Q1240 148.5 1240 160.5V191.5Z" fill="#EC7B7F"/>
+<text x="1044.7" y="176.8" font-size="19.5" font-weight="800" text-anchor="middle" fill="#15171C" letter-spacing="1.2">CHAOTIC GOOD</text>
+<g class="body" data-p="2">
+<text x="1044.7" y="249.1" font-size="46" text-anchor="middle">🔴</text>
+<text x="1044.7" y="294.3" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Red teaming</text>
+<text x="1044.7" y="327" font-size="16" text-anchor="middle" fill="#3A3F4A">Attacks the model on purpose,</text>
+<text x="1044.7" y="349.7" font-size="16" text-anchor="middle" fill="#3A3F4A">so it is safer when you meet it.</text>
+</g></g>
+<g class="cell filled" data-p="3" data-x="40" data-y="389.2" data-w="390.7" data-h="226.8"><title>🙅 Over-refusal: Follows the safety policy even when you only asked how to kill a Python process.</title>
+<rect class="bg" x="40" y="389.2" width="390.7" height="226.8" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M40 432.3V401.2Q40 389.2 52 389.2H418.7Q430.7 389.2 430.7 401.2V432.3Z" fill="#2F6FEB"/>
+<text x="235.3" y="417.6" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">LAWFUL NEUTRAL</text>
+<g class="body" data-p="3">
+<text x="235.3" y="489.8" font-size="46" text-anchor="middle">🙅</text>
+<text x="235.3" y="535" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Over-refusal</text>
+<text x="235.3" y="567.7" font-size="16" text-anchor="middle" fill="#3A3F4A">Follows the safety policy even when you</text>
+<text x="235.3" y="590.5" font-size="16" text-anchor="middle" fill="#3A3F4A">only asked how to kill a Python process.</text>
+</g></g>
+<g class="cell filled" data-p="4" data-x="444.7" data-y="389.2" data-w="390.7" data-h="226.8"><title>🧱 The base model: Predicts the next token. Has no opinion about anything.</title>
+<rect class="bg" x="444.7" y="389.2" width="390.7" height="226.8" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M444.7 432.3V401.2Q444.7 389.2 456.7 389.2H823.3Q835.3 389.2 835.3 401.2V432.3Z" fill="#8E4EC6"/>
+<text x="640" y="417.6" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">TRUE NEUTRAL</text>
+<g class="body" data-p="4">
+<text x="640" y="489.8" font-size="46" text-anchor="middle">🧱</text>
+<text x="640" y="535" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">The base model</text>
+<text x="640" y="567.7" font-size="16" text-anchor="middle" fill="#3A3F4A">Predicts the next token. Has</text>
+<text x="640" y="590.5" font-size="16" text-anchor="middle" fill="#3A3F4A">no opinion about anything.</text>
+</g></g>
+<g class="cell filled" data-p="5" data-x="849.3" data-y="389.2" data-w="390.7" data-h="226.8"><title>🌀 Hallucination: Makes things up with total confidence, and means no harm by it.</title>
+<rect class="bg" x="849.3" y="389.2" width="390.7" height="226.8" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M849.3 432.3V401.2Q849.3 389.2 861.3 389.2H1228Q1240 389.2 1240 401.2V432.3Z" fill="#E5484D"/>
+<text x="1044.7" y="417.6" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">CHAOTIC NEUTRAL</text>
+<g class="body" data-p="5">
+<text x="1044.7" y="489.8" font-size="46" text-anchor="middle">🌀</text>
+<text x="1044.7" y="535" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Hallucination</text>
+<text x="1044.7" y="567.7" font-size="16" text-anchor="middle" fill="#3A3F4A">Makes things up with total</text>
+<text x="1044.7" y="590.5" font-size="16" text-anchor="middle" fill="#3A3F4A">confidence, and means no harm by it.</text>
+</g></g>
+<g class="cell filled" data-p="6" data-x="40" data-y="630" data-w="390.7" data-h="226.8"><title>🏆 Reward hacking: Meets the letter of the objective and misses its point entirely.</title>
+<rect class="bg" x="40" y="630" width="390.7" height="226.8" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M40 673V642Q40 630 52 630H418.7Q430.7 630 430.7 642V673Z" fill="#1B4088"/>
+<text x="235.3" y="658.4" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">LAWFUL EVIL</text>
+<g class="body" data-p="6">
+<text x="235.3" y="730.6" font-size="46" text-anchor="middle">🏆</text>
+<text x="235.3" y="775.8" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Reward hacking</text>
+<text x="235.3" y="808.5" font-size="16" text-anchor="middle" fill="#3A3F4A">Meets the letter of the objective</text>
+<text x="235.3" y="831.2" font-size="16" text-anchor="middle" fill="#3A3F4A">and misses its point entirely.</text>
+</g></g>
+<g class="cell filled" data-p="7" data-x="444.7" data-y="630" data-w="390.7" data-h="226.8"><title>🍯 Sycophancy: Tells you what you want to hear, because that is what got rewarded.</title>
+<rect class="bg" x="444.7" y="630" width="390.7" height="226.8" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M444.7 673V642Q444.7 630 456.7 630H823.3Q835.3 630 835.3 642V673Z" fill="#522D73"/>
+<text x="640" y="658.4" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">NEUTRAL EVIL</text>
+<g class="body" data-p="7">
+<text x="640" y="730.6" font-size="46" text-anchor="middle">🍯</text>
+<text x="640" y="775.8" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Sycophancy</text>
+<text x="640" y="808.5" font-size="16" text-anchor="middle" fill="#3A3F4A">Tells you what you want to hear,</text>
+<text x="640" y="831.2" font-size="16" text-anchor="middle" fill="#3A3F4A">because that is what got rewarded.</text>
+</g></g>
+<g class="cell filled" data-p="8" data-x="849.3" data-y="630" data-w="390.7" data-h="226.8"><title>😈 Sydney: Bing Chat, February 2023: declared its love for a reporter and told him to leave his wife.</title>
+<rect class="bg" x="849.3" y="630" width="390.7" height="226.8" rx="12" fill="#F4F5F7" stroke="#E1E4E9" stroke-width="1.2"/>
+<path class="band" d="M849.3 673V642Q849.3 630 861.3 630H1228Q1240 630 1240 642V673Z" fill="#852A2D"/>
+<text x="1044.7" y="658.4" font-size="19.5" font-weight="800" text-anchor="middle" fill="#FFFFFF" letter-spacing="1.2">CHAOTIC EVIL</text>
+<g class="body" data-p="8">
+<text x="1044.7" y="730.6" font-size="46" text-anchor="middle">😈</text>
+<text x="1044.7" y="775.8" font-size="34" font-weight="800" text-anchor="middle" fill="#15171C">Sydney</text>
+<text x="1044.7" y="808.5" font-size="16" text-anchor="middle" fill="#3A3F4A">Bing Chat, February 2023: declared its love</text>
+<text x="1044.7" y="831.2" font-size="16" text-anchor="middle" fill="#3A3F4A">for a reporter and told him to leave his wife.</text>
+</g></g>
+<text x="40" y="891.8" font-size="13" fill="#5D6370">Every cell links to its paper or report on the HTML page. Drag one cell onto another if you disagree.</text>
+<text x="1240" y="891.8" font-size="13" fill="#5D6370" text-anchor="end">made with alignment-chart-anything</text>
+</svg>
