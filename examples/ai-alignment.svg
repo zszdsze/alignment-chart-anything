@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="alignment" viewBox="0 0 1280 998" width="1280" height="998" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif' data-caret="#15171C">
-<metadata id="alignment-source" data-generator="alignment-chart-anything 0.1.0"><![CDATA[# The AI Alignment Alignment Chart
+<metadata id="alignment-source" data-generator="alignment-chart-anything 0.2.0"><![CDATA[# The AI Alignment Alignment Chart
 > Nine things a language model does, sorted the old way: lawful to chaotic, good to evil
 
 footnote: Every cell cites its paper or report, linked on the HTML page. Drag one cell onto another if you disagree.

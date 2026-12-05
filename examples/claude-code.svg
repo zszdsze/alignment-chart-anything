@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="alignment" viewBox="0 0 1280 1044" width="1280" height="1044" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif' data-caret="#15171C">
-<metadata id="alignment-source" data-generator="alignment-chart-anything 0.1.0"><![CDATA[# The Claude Code Alignment Chart
+<metadata id="alignment-source" data-generator="alignment-chart-anything 0.2.0"><![CDATA[# The Claude Code Alignment Chart
 > Lawful: does exactly what it is configured to do · Chaotic: finds its own way · as of December 2026
 
 footnote: Facts checked against code.claude.com/docs in December 2026 · not an official Anthropic chart · drag one cell onto another if you disagree

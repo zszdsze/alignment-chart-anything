@@ -143,6 +143,8 @@ function factory() {
       }
       flush();
     }
+    // 儿 ends its word (女儿, 红孩儿, 一会儿): never start a line with it
+    for (let i = para.indexOf('儿'); i > 0; i = para.indexOf('儿', i + 1)) if (HAN.test(para[i - 1])) glue[i] = 1;
     const spans = [];
     for (const w of keepWords) { let i = para.indexOf(w); while (i >= 0) { spans.push([i, i + w.length]); i = para.indexOf(w, i + 1); } }
     for (const re of ATOMS) for (const m of para.matchAll(re)) spans.push([m.index, m.index + m[0].length]);

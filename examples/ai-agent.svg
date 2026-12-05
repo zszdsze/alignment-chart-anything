@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="alignment" viewBox="0 0 1280 983" width="1280" height="983" font-family='"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif' data-caret="#15171C">
-<metadata id="alignment-source" data-generator="alignment-chart-anything 0.1.0"><![CDATA[# What Counts as an AI Agent?
+<metadata id="alignment-source" data-generator="alignment-chart-anything 0.2.0"><![CDATA[# What Counts as an AI Agent?
 > Autonomy purists: it must choose its own next step · Action purists: it must change something in the world
 
 columns: Autonomy purist | Autonomy neutral | Autonomy rebel
